@@ -1,0 +1,128 @@
+﻿<Window x:Class="UnityCleanUp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Unity Project CleanUp"
+        Width="1200" Height="720" MinWidth="900" MinHeight="460"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Folder picker -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox x:Name="FolderBox" VerticalContentAlignment="Center"
+                     ToolTip="Folder to search for Unity projects. Subfolders are searched too."
+                     AutomationProperties.Name="Folder to analyze" />
+            <Button x:Name="BrowseButton" Grid.Column="1" Margin="8,0,0,0" Content="Browse…" Click="Browse_Click" />
+            <Button x:Name="AnalyzeButton" Grid.Column="2" Margin="8,0,0,0" MinWidth="110" Content="Analyze"
+                    IsDefault="True" Style="{DynamicResource AccentButtonStyle}" Click="Analyze_Click" />
+        </Grid>
+
+        <!-- Progress -->
+        <Grid Grid.Row="1" Margin="0,14,0,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="StatusText" TextTrimming="CharacterEllipsis"
+                           Text="Choose a folder with your Unity projects and press Analyze." />
+                <ProgressBar x:Name="ProgressBar" Height="4" Margin="0,8,0,0" Maximum="1" />
+            </StackPanel>
+            <Button x:Name="CancelButton" Grid.Column="1" Margin="12,0,0,0" Content="Cancel" IsEnabled="False" Click="Cancel_Click" />
+        </Grid>
+
+        <!-- Projects -->
+        <DataGrid x:Name="ProjectGrid" Grid.Row="2"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserResizeRows="False"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Single"
+                  VirtualizingPanel.ScrollUnit="Pixel">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Width="48" CanUserResize="False" CanUserSort="False">
+                    <DataGridTemplateColumn.Header>
+                        <CheckBox x:Name="SelectAllBox" MinWidth="0" ToolTip="Select all projects" Checked="SelectAll_Changed" Unchecked="SelectAll_Changed"
+                                  AutomationProperties.Name="Select all projects" />
+                    </DataGridTemplateColumn.Header>
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding IsChecked, UpdateSourceTrigger=PropertyChanged}" IsEnabled="{Binding CanSelect}"
+                                      MinWidth="0" HorizontalAlignment="Center" VerticalAlignment="Center" Checked="RowCheck_Changed" Unchecked="RowCheck_Changed"
+                                      AutomationProperties.Name="{Binding Name}" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="Project" Width="2*" SortMemberPath="Name">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="4,10" VerticalAlignment="Center" ToolTip="{Binding Path}">
+                                <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{Binding Details}" Style="{StaticResource HintText}" Margin="0,4,0,0" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="Size" Width="1.2*" SortMemberPath="Total">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="4,10,12,10" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding TotalText}" FontSize="14" />
+                                <ProgressBar Value="{Binding Share, Mode=OneWay}" Maximum="1" Height="4" Margin="0,6,0,0" />
+                                <TextBlock Text="{Binding CacheText}" Style="{StaticResource HintText}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="Light clean" Width="2*" SortMemberPath="BuildCache">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="4,10">
+                                <Button Content="{Binding BuildCacheButton}" IsEnabled="{Binding CanClearBuildCache}"
+                                        HorizontalAlignment="Left" Click="ClearBuildCache_Click" />
+                                <TextBlock Text="{Binding BuildCacheHint}" Style="{StaticResource HintText}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTemplateColumn Header="Full clean" Width="2*" SortMemberPath="FullClean">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Margin="4,10">
+                                <Button Content="{Binding FullCleanButton}" IsEnabled="{Binding CanFullClean}"
+                                        HorizontalAlignment="Left" Click="FullClean_Click" />
+                                <TextBlock Text="{Binding FullCleanHint}" Style="{StaticResource HintText}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Summary and bulk actions -->
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,12,0">
+                <TextBlock x:Name="SummaryText" Opacity="0.75" TextWrapping="Wrap" />
+                <TextBlock x:Name="SelectionHint" Style="{StaticResource HintText}" />
+            </StackPanel>
+            <Button x:Name="LightSelectedButton" Grid.Column="1" Content="Light clean selected" IsEnabled="False" Click="LightSelected_Click" />
+            <Button x:Name="FullSelectedButton" Grid.Column="2" Margin="8,0,0,0" Content="Full clean selected" IsEnabled="False" Click="FullSelected_Click" />
+        </Grid>
+    </Grid>
+</Window>

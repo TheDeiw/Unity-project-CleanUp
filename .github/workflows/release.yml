@@ -1,0 +1,27 @@
+name: Release
+
+# Push a tag like v1.0.0 to build UnityCleanUp.exe and attach it to a GitHub release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - run: dotnet test -c Release
+      - run: dotnet publish src/UnityCleanUp -c Release -r win-x64 "-p:Version=$($env:TAG.TrimStart('v'))" -o publish
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: publish/UnityCleanUp.exe
+          generate_release_notes: true
