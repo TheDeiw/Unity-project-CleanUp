@@ -11,12 +11,12 @@ Every Unity project keeps a `Library` folder that Unity can rebuild from your `A
 ## Features
 
 - **Finds projects in subfolders.** Pick a folder and press **Analyze**. Projects nested in group folders are found too. The search never goes inside a project or follows symlinks, so it takes a few seconds.
-- **Shows where the space goes.** Total size, cache size and a size bar for each project. Click a column header to sort.
-- **Two clean levels per project.** Each button says what it deletes and how much it frees:
+- **Shows where the space goes.** For each project: total size, a bar showing how much of it is cache, and the build cache and total cache sizes. Click a column header to sort.
+- **Two clean levels per project.** Hover a button to see what it deletes, or press **?** for a short guide:
 
   | Action | Deletes | Effect |
   | --- | --- | --- |
-  | **Light clean** (Clear build cache) | `Library\Bee` | The project opens normally, no reimport. Scripts recompile and the next build takes longer. |
+  | **Light clean** | `Library\Bee` | The project opens normally, no reimport. Scripts recompile and the next build takes longer. |
   | **Full clean** | `Library`, `Temp`, `obj`, `Logs` | Frees the most. Unity fully reimports the project on next open, which can take from minutes to an hour. |
 
 - **Clean several projects at once.** Tick the checkboxes (or the header checkbox for all) and use **Light clean selected** / **Full clean selected**.

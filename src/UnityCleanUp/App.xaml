@@ -5,10 +5,10 @@
              ThemeMode="Dark">
     <Application.Resources>
         <Style x:Key="HintText" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="Opacity" Value="0.65" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Opacity" Value="0.6" />
             <Setter Property="TextWrapping" Value="Wrap" />
-            <Setter Property="Margin" Value="0,6,8,0" />
+            <Setter Property="Margin" Value="0,4,0,0" />
         </Style>
     </Application.Resources>
 </Application>

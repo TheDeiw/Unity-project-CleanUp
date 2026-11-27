@@ -14,7 +14,6 @@ public partial class MainWindow : Window
 
     readonly ObservableCollection<ProjectItem> projects = [];
     CancellationTokenSource? operation;
-    long freedThisSession;
 
     public MainWindow()
     {
@@ -194,7 +193,6 @@ public partial class MainWindow : Window
         }
         finally
         {
-            freedThisSession += freed;
             EndOperation();
         }
     }
@@ -223,9 +221,6 @@ public partial class MainWindow : Window
 
     void UpdateSummary()
     {
-        long max = projects.Count == 0 ? 0 : projects.Max(p => p.Total);
-        foreach (var p in projects) p.Share = max == 0 ? 0 : (double)p.Total / max;
-
         var selected = SelectedProjects();
         long selectedLight = selected.Sum(p => p.BuildCache), selectedFull = selected.Sum(p => p.FullClean);
         bool idle = operation == null;
@@ -234,20 +229,29 @@ public partial class MainWindow : Window
         FullSelectedButton.IsEnabled = idle && selectedFull > 0;
         LightSelectedButton.Content = selected.Count > 0 ? $"Light clean selected · {ProjectItem.FormatBytes(selectedLight)}" : "Light clean selected";
         FullSelectedButton.Content = selected.Count > 0 ? $"Full clean selected · {ProjectItem.FormatBytes(selectedFull)}" : "Full clean selected";
-        SelectionHint.Text = selected.Count == 0
-            ? "Tick the checkboxes to clean several projects at once."
-            : $"{selected.Count} selected. Light clean frees {ProjectItem.FormatBytes(selectedLight)} without a reimport; " +
-              $"full clean frees {ProjectItem.FormatBytes(selectedFull)} and Unity reimports them on next open.";
         // Only when idle: while an operation runs every row is locked, which would otherwise clear the selection.
         if (selected.Count == 0 && idle) SelectAllBox.IsChecked = false;
-
-        var freed = freedThisSession > 0 ? $"  ·  Freed this session: {ProjectItem.FormatBytes(freedThisSession)}" : "";
-        SummaryText.Text = projects.Count == 0
-            ? $"No projects analyzed yet.{freed}"
-            : $"{projects.Count} projects  ·  {ProjectItem.FormatBytes(projects.Sum(p => p.Total))} total  ·  " +
-              $"{ProjectItem.FormatBytes(projects.Sum(p => p.FullClean))} can be freed with full clean, " +
-              $"{ProjectItem.FormatBytes(projects.Sum(p => p.BuildCache))} with light clean{freed}";
     }
+
+    void Help_Click(object sender, RoutedEventArgs e) => ConfirmDialog.Show(this, "How it works", HelpText, "Got it", cancelText: null);
+
+    const string HelpText = """
+        Unity keeps caches inside every project and can always rebuild them from Assets, Packages and ProjectSettings. Deleting them is safe.
+
+        Light clean
+        Deletes Library\Bee, the build and script compilation cache. The project opens as usual without a reimport. Scripts recompile and the next build takes longer. Usually frees most of the space on projects you have built.
+
+        Full clean
+        Deletes Library, Temp, obj and Logs. Frees the most. Unity fully reimports the project on next open, which can take from minutes to an hour. The active build platform and the last open scene reset.
+
+        Never touched
+        Assets, Packages, ProjectSettings and UserSettings.
+
+        Tips
+        • Projects open in Unity are skipped. Close the Editor first.
+        • Tick several projects to clean them at once.
+        • The bar under the size shows how much of the project is cache.
+        """;
 
     static void SaveLastFolder(string folder)
     {

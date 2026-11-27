@@ -18,9 +18,6 @@ public sealed class ProjectItem(string path, string name, string unityVersion, b
     public long BuildCache { get; private set; }
     public long FullClean { get; private set; }
 
-    /// <summary>Total size relative to the largest project, 0..1, for the size bar.</summary>
-    public double Share { get; set { field = value; Changed(); } }
-
     /// <summary>True while any operation runs; disables the clean buttons.</summary>
     public bool IsLocked { get; set { field = value; Changed(); } }
 
@@ -29,31 +26,33 @@ public sealed class ProjectItem(string path, string name, string unityVersion, b
     /// <summary>Checkbox for cleaning several projects at once.</summary>
     public bool IsChecked { get; set { field = value; Changed(); } }
 
-    public bool CanSelect => IsMeasured && !IsOpen && !IsLocked && FullClean > 0;
-
     public void SetSizes(ProjectSizes sizes)
     {
         (Total, BuildCache, FullClean, IsMeasured) = (sizes.Total, sizes.BuildCache, sizes.FullClean, true);
         Changed();
     }
 
-    public string Details => IsOpen ? $"Unity {UnityVersion}  ·  Open in Unity, close it to clean" : $"Unity {UnityVersion}";
+    public string Details => IsOpen ? $"Unity {UnityVersion}  ·  open in Unity" : $"Unity {UnityVersion}";
     public string TotalText => Error ?? (IsMeasured ? FormatBytes(Total) : "Measuring…");
-    public string CacheText => IsMeasured ? $"{FormatBytes(FullClean)} cache" : "";
 
+    /// <summary>Share of the project that is cache, 0..1, for the size bar.</summary>
+    public double CacheShare => Total == 0 ? 0 : (double)FullClean / Total;
+    public string CacheShareText => IsMeasured ? string.Create(CultureInfo.InvariantCulture, $"{CacheShare * 100:0}% is cache") : "";
+
+    public string BuildCacheText => IsMeasured ? FormatBytes(BuildCache) : "…";
+    public string FullCleanText => IsMeasured ? FormatBytes(FullClean) : "…";
+
+    public bool CanSelect => IsMeasured && !IsOpen && !IsLocked && FullClean > 0;
     public bool CanClearBuildCache => IsMeasured && !IsOpen && !IsLocked && BuildCache > 0;
     public bool CanFullClean => IsMeasured && !IsOpen && !IsLocked && FullClean > 0;
 
-    public string BuildCacheButton => IsMeasured ? $"Clear build cache · {FormatBytes(BuildCache)}" : "Clear build cache";
-    public string FullCleanButton => IsMeasured ? $"Full clean · {FormatBytes(FullClean)}" : "Full clean";
+    public string BuildCacheTip => BuildCache == 0
+        ? "No build cache to clear."
+        : $"Deletes Library\\Bee ({FormatBytes(BuildCache)}). Opens without a reimport; the next build is slower.";
 
-    public string BuildCacheHint => !IsMeasured ? "" : BuildCache == 0
-        ? "Nothing to clear: there is no build cache (Library\\Bee)."
-        : $"Frees {FormatBytes(BuildCache)} by deleting Library\\Bee. The project opens without a reimport; scripts recompile and the next build is slower.";
-
-    public string FullCleanHint => !IsMeasured ? "" : FullClean == 0
-        ? "Nothing to clean: Library, Temp, obj and Logs are already gone."
-        : $"Frees {FormatBytes(FullClean)} by deleting Library, Temp, obj and Logs. Unity fully reimports the project on next open, which can take a while.";
+    public string FullCleanTip => FullClean == 0
+        ? "Nothing to clean."
+        : $"Deletes Library, Temp, obj and Logs ({FormatBytes(FullClean)}). Unity reimports the project on next open.";
 
     /// <summary>Used as the row's accessible name by screen readers and UI automation.</summary>
     public override string ToString() => Name;

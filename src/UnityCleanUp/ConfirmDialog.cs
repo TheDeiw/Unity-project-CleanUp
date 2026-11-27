@@ -6,33 +6,57 @@ namespace UnityCleanUp;
 /// <summary>A themed replacement for MessageBox, which ignores the app's dark theme.</summary>
 public static class ConfirmDialog
 {
-    public static bool Show(Window owner, string title, string message, string confirmText)
+    /// <summary>Shows a modal message. Pass <paramref name="cancelText"/> = null for a single-button info dialog.</summary>
+    public static bool Show(Window owner, string title, string message, string confirmText, string? cancelText = "Cancel")
     {
         var dialog = new Window
         {
             Title = title,
             Owner = owner,
-            Width = 460,
+            Width = 480,
             SizeToContent = SizeToContent.Height,
             ResizeMode = ResizeMode.NoResize,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             ShowInTaskbar = false,
         };
 
-        var confirm = new Button { Content = confirmText, IsDefault = true, MinWidth = 96, Margin = new Thickness(0, 0, 8, 0) };
+        var confirm = new Button { Content = confirmText, IsDefault = true, MinWidth = 96 };
         if (Application.Current.TryFindResource("AccentButtonStyle") is Style accent) confirm.Style = accent;
         confirm.Click += (_, _) => dialog.DialogResult = true;
-        var cancel = new Button { Content = "Cancel", IsCancel = true, MinWidth = 96 };
 
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 20, 0, 0) };
         buttons.Children.Add(confirm);
-        buttons.Children.Add(cancel);
+        if (cancelText != null)
+            buttons.Children.Add(new Button { Content = cancelText, IsCancel = true, MinWidth = 96, Margin = new Thickness(8, 0, 0, 0) });
+        else
+            confirm.IsCancel = true; // Esc closes an info dialog
 
         var content = new StackPanel { Margin = new Thickness(20) };
-        content.Children.Add(new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap });
+        content.Children.Add(FormatMessage(message));
         content.Children.Add(buttons);
         dialog.Content = content;
 
         return dialog.ShowDialog() == true;
+    }
+
+    /// <summary>Paragraphs are separated by blank lines; in a multi-line paragraph the first line is a bold heading.</summary>
+    static TextBlock FormatMessage(string message)
+    {
+        var text = new TextBlock { TextWrapping = TextWrapping.Wrap };
+        var paragraphs = message.ReplaceLineEndings("\n").Split("\n\n");
+        for (int i = 0; i < paragraphs.Length; i++)
+        {
+            if (i > 0) text.Inlines.Add(new System.Windows.Documents.LineBreak());
+            var lines = paragraphs[i].Split('\n');
+            for (int j = 0; j < lines.Length; j++)
+            {
+                if (j > 0) text.Inlines.Add(new System.Windows.Documents.LineBreak());
+                var run = new System.Windows.Documents.Run(lines[j]);
+                if (j == 0 && lines.Length > 1) run.FontWeight = FontWeights.SemiBold;
+                text.Inlines.Add(run);
+            }
+            if (i < paragraphs.Length - 1) text.Inlines.Add(new System.Windows.Documents.LineBreak());
+        }
+        return text;
     }
 }
