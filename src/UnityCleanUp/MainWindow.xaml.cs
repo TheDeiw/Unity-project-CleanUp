@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.IO;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Data;
 using Microsoft.Win32;
 
@@ -32,6 +33,9 @@ public partial class MainWindow : Window
     }
 
     void Cancel_Click(object sender, RoutedEventArgs e) => operation?.Cancel();
+
+    // Rows are never "selected" (checkboxes do that); the theme's selection color hides the text.
+    void ProjectGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) => ProjectGrid.UnselectAll();
 
     async void Analyze_Click(object sender, RoutedEventArgs e)
     {
@@ -238,11 +242,11 @@ public partial class MainWindow : Window
     const string HelpText = """
         Unity keeps caches inside every project and can always rebuild them from Assets, Packages and ProjectSettings. Deleting them is safe.
 
-        Light clean
-        Deletes Library\Bee, the build and script compilation cache. The project opens as usual without a reimport. Scripts recompile and the next build takes longer. Usually frees most of the space on projects you have built.
+        Build cache → Light clean
+        Library\Bee: compiled scripts and build artifacts. Light clean deletes it; the project opens without a reimport and the next build is slower. It grows with every build, so on projects you have built it is usually the biggest part of Library.
 
-        Full clean
-        Deletes Library, Temp, obj and Logs. Frees the most. Unity fully reimports the project on next open, which can take from minutes to an hour. The active build platform and the last open scene reset.
+        All cache → Full clean
+        Library, Temp, obj and Logs: everything Unity can regenerate. Full clean deletes it and frees the most; Unity reimports the project on next open, which can take from minutes to an hour. The active build platform and the last open scene reset.
 
         Never touched
         Assets, Packages, ProjectSettings and UserSettings.

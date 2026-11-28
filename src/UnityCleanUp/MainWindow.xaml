@@ -48,7 +48,7 @@
         <DataGrid x:Name="ProjectGrid" Grid.Row="2" FontSize="13"
                   AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserResizeRows="False"
                   HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Single"
-                  VirtualizingPanel.ScrollUnit="Pixel">
+                  SelectionChanged="ProjectGrid_SelectionChanged" VirtualizingPanel.ScrollUnit="Pixel">
             <DataGrid.Columns>
                 <DataGridTemplateColumn Width="44" CanUserResize="False" CanUserSort="False">
                     <DataGridTemplateColumn.Header>
@@ -126,10 +126,24 @@
             </DataGrid.Columns>
         </DataGrid>
 
-        <!-- Bulk actions -->
-        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
-            <Button x:Name="LightSelectedButton" Content="Light clean selected" IsEnabled="False" Click="LightSelected_Click" />
-            <Button x:Name="FullSelectedButton" Margin="8,0,0,0" Content="Full clean selected" IsEnabled="False" Click="FullSelected_Click" />
-        </StackPanel>
+        <!-- Cache explainer and bulk actions -->
+        <Grid Grid.Row="3" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                <TextBlock Style="{StaticResource HintText}" Margin="0">
+                    <Run Text="Build cache" FontWeight="SemiBold" /> (Library\Bee): compiled scripts and build artifacts. Light clean deletes it; the project opens without a reimport and the next build is slower.
+                </TextBlock>
+                <TextBlock Style="{StaticResource HintText}">
+                    <Run Text="All cache" FontWeight="SemiBold" /> (Library, Temp, obj, Logs): everything Unity can regenerate. Full clean deletes it and frees the most; Unity reimports the project on next open.
+                </TextBlock>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="LightSelectedButton" Content="Light clean selected" IsEnabled="False" Click="LightSelected_Click" />
+                <Button x:Name="FullSelectedButton" Margin="8,0,0,0" Content="Full clean selected" IsEnabled="False" Click="FullSelected_Click" />
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>

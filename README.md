@@ -16,8 +16,8 @@ Every Unity project keeps a `Library` folder that Unity can rebuild from your `A
 
   | Action | Deletes | Effect |
   | --- | --- | --- |
-  | **Light clean** | `Library\Bee` | The project opens normally, no reimport. Scripts recompile and the next build takes longer. |
-  | **Full clean** | `Library`, `Temp`, `obj`, `Logs` | Frees the most. Unity fully reimports the project on next open, which can take from minutes to an hour. |
+  | **Light clean** | Build cache: `Library\Bee` | Compiled scripts and build artifacts. The project opens without a reimport; the next build is slower. It grows with every build, so on built projects it is usually the biggest part of `Library`. |
+  | **Full clean** | All cache: `Library`, `Temp`, `obj`, `Logs` | Everything Unity can regenerate. Frees the most; Unity reimports the project on next open, which can take from minutes to an hour. |
 
 - **Clean several projects at once.** Tick the checkboxes (or the header checkbox for all) and use **Light clean selected** / **Full clean selected**.
 - **Never freezes.** Scanning, measuring and deleting run in the background with a progress bar and a **Cancel** button.
