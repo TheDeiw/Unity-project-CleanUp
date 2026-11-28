@@ -95,16 +95,6 @@ dotnet publish src/UnityCleanUp -c Release -r win-x64 -o publish
 
 The icon lives in [`assets/icon.svg`](assets/icon.svg). After editing it, regenerate `assets/icon.ico` and the package images with `pwsh -STA -File scripts/Render-Icon.ps1`.
 
-## Command-line alternative
-
-[`scripts/Clean-UnityProjects.ps1`](scripts/Clean-UnityProjects.ps1) does the same from PowerShell 7. It is a dry run unless you pass `-Delete`:
-
-```powershell
-./scripts/Clean-UnityProjects.ps1 -Root 'D:\Unity Projects'                    # show what would be freed
-./scripts/Clean-UnityProjects.ps1 -Root 'D:\Unity Projects' -BeeOnly -Delete   # light clean everything
-./scripts/Clean-UnityProjects.ps1 -Root 'D:\Unity Projects' -Delete            # full clean everything
-```
-
 ## Project layout
 
 ```
@@ -117,7 +107,7 @@ src/UnityCleanUp/
 tests/UnityCleanUp.Tests/  xUnit tests on throwaway fake projects
 assets/               icon source (SVG) and the app .ico
 packaging/            MSIX manifest template and Store images
-scripts/              PowerShell cleaner, icon renderer, MSIX packer
+scripts/              icon renderer, MSIX packer
 ```
 
 ## Contributing
