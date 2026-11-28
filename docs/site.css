@@ -45,11 +45,21 @@ img, video { display: block; max-width: 100%; height: auto; }
   border-bottom: 1px solid var(--card-border);
 }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; white-space: nowrap; }
 .brand img { width: 32px; height: 32px; }
-.top nav { display: flex; gap: 24px; }
+.top nav { display: flex; align-items: center; gap: 24px; }
 .top nav a { color: var(--text); text-decoration: none; font-weight: 500; font-size: 15px; }
 .top nav a:hover { color: var(--accent); }
+/* External link: a separate pill, so it does not read as an in-page section link. */
+.top nav a.gh {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin-left: 8px; padding: 7px 12px 7px 14px; border-radius: 999px;
+  background: rgba(22, 27, 34, 0.9); border: 1px solid var(--card-border);
+  transition: border-color .15s;
+}
+.top nav a.gh:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.35); }
+.top nav a.gh .gh-logo { width: 17px; height: 17px; }
+.top nav a.gh .ext { width: 14px; height: 14px; opacity: 0.7; }
 
 /* Buttons */
 .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -151,6 +161,8 @@ footer .note { width: 100%; font-size: 13px; opacity: 0.8; margin: 0; }
 }
 @media (max-width: 560px) {
   .top nav a:not(.gh) { display: none; }
+  .top nav a.gh { margin-left: 0; padding: 8px; }
+  .top nav a.gh span, .top nav a.gh .ext { display: none; }
   .safe { grid-template-columns: 1fr; }
   .hero { padding-top: 48px; }
   section { padding: 48px 0; }
