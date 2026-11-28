@@ -12,7 +12,11 @@ None. The app does not collect, store, send or share any personal data. It has n
 
 - **Reads** the folder you choose to find Unity projects and measure their size.
 - **Deletes** cache folders (`Library\Bee`, or `Library`, `Temp`, `obj` and `Logs`) only in the projects you pick, and only after you confirm.
-- **Remembers** the last folder you analyzed in a small text file in your local app data folder, so it is filled in next time. This file never leaves your computer. Uninstalling the app removes it.
+- **Remembers** the last folder you analyzed in a small text file in your local app data folder, so it is filled in next time. This file never leaves your computer. Uninstalling the Microsoft Store version removes it; for the standalone .exe, delete the UnityCleanUp folder in %LOCALAPPDATA%.
+
+## Website
+
+The app's website (thedeiw.github.io/Unity-project-CleanUp) is hosted on GitHub Pages and loads its font from Google Fonts. Those services may log standard request data such as your IP address under their own privacy policies. The site sets no cookies and runs no analytics.
 
 ## Changes
 

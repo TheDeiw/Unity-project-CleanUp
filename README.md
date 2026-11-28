@@ -19,6 +19,7 @@
 </p>
 
 <p align="center">
+  <a href="https://thedeiw.github.io/Unity-project-CleanUp/"><b>Website</b></a> ·
   <a href="../../releases/latest"><b>Download UnityCleanUp.exe</b></a>
 </p>
 
