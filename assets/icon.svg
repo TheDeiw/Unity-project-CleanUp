@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="26" fill="#1B2130"/>
+  <path d="M50,22 L80,38 L50,54 L20,38 Z M50,30.5 L64,38 L50,45.5 L36,38 Z" fill="#F2F4F8" fill-rule="evenodd"/>
+  <path d="M20,38 L50,54 L50,90 L20,74 Z M27,50 L43,58.5 L43,78 L27,69.5 Z" fill="#B8C0CE" fill-rule="evenodd"/>
+  <path d="M50,54 L80,38 L80,74 L50,90 Z M57,58.5 L73,50 L73,69.5 L57,78 Z" fill="#8590A3" fill-rule="evenodd"/>
+  <line x1="106" y1="34" x2="82" y2="74" stroke="#C98A4B" stroke-width="6" stroke-linecap="round"/>
+  <path d="M73,70 L91,81 L85,104 Q69,107 58,97 Z" fill="#FFC15E"/>
+  <line x1="72" y1="69" x2="92" y2="82" stroke="#7A5230" stroke-width="5" stroke-linecap="round"/>
+  <line x1="75" y1="84" x2="68" y2="100" stroke="#C98A4B" stroke-width="2"/>
+  <line x1="83" y1="88" x2="78" y2="103" stroke="#C98A4B" stroke-width="2"/>
+  <path d="M30,92 Q30,100 38,100 Q30,100 30,108 Q30,100 22,100 Q30,100 30,92 Z" fill="#FFD54A"/>
+</svg>

@@ -21,7 +21,7 @@ jobs:
         shell: pwsh
         env:
           TAG: ${{ github.ref_name }}
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           files: publish/UnityCleanUp.exe
           generate_release_notes: true

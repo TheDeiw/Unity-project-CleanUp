@@ -1,6 +1,26 @@
-# Unity Project CleanUp
+<p align="center">
+  <img src="assets/icon.svg" width="112" alt="">
+</p>
 
-Free up gigabytes of disk space taken by Unity project caches. Point it at the folder with your projects, see how much each one takes, and clean them with one click.
+<h1 align="center">Unity Project CleanUp</h1>
+
+<p align="center">
+  Free up gigabytes of disk space taken by Unity project caches.<br>
+  Point it at the folder with your projects, see how much each one takes, and clean them with one click.
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/TheDeiw/Unity-project-CleanUp?label=release" alt="Latest release"></a>
+  <a href="../../releases"><img src="https://img.shields.io/github/downloads/TheDeiw/Unity-project-CleanUp/total" alt="Downloads"></a>
+  <a href="../../actions/workflows/build.yml"><img src="https://github.com/TheDeiw/Unity-project-CleanUp/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <img src="https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6" alt="Windows 10 | 11">
+  <img src="https://img.shields.io/badge/.NET-11-512BD4" alt=".NET 11">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/TheDeiw/Unity-project-CleanUp" alt="License: MIT"></a>
+</p>
+
+<p align="center">
+  <a href="../../releases/latest"><b>Download UnityCleanUp.exe</b></a>
+</p>
 
 ![Unity Project CleanUp](docs/screenshot.png)
 
@@ -65,6 +85,16 @@ Build the single-file `UnityCleanUp.exe` into `publish/`:
 dotnet publish src/UnityCleanUp -c Release -r win-x64 -o publish
 ```
 
+## Microsoft Store package
+
+[`scripts/Pack-Msix.ps1`](scripts/Pack-Msix.ps1) builds an unsigned `publish/UnityCleanUp-<version>.msix` for upload to Partner Center (the Store signs it). It needs the Windows 10/11 SDK. Pass the values from **Partner Center → your app → Product identity**:
+
+```powershell
+./scripts/Pack-Msix.ps1 -Version 1.1.0 -IdentityName '<Package/Identity/Name>' -Publisher '<Package/Identity/Publisher>' -PublisherDisplayName '<Publisher display name>'
+```
+
+The icon lives in [`assets/icon.svg`](assets/icon.svg). After editing it, regenerate `assets/icon.ico` and the package images with `pwsh -STA -File scripts/Render-Icon.ps1`.
+
 ## Command-line alternative
 
 [`scripts/Clean-UnityProjects.ps1`](scripts/Clean-UnityProjects.ps1) does the same from PowerShell 7. It is a dry run unless you pass `-Delete`:
@@ -85,7 +115,9 @@ src/UnityCleanUp/
   MainWindow.xaml(.cs) the UI
   ConfirmDialog.cs    dark-themed confirmation dialog
 tests/UnityCleanUp.Tests/  xUnit tests on throwaway fake projects
-scripts/              PowerShell version
+assets/               icon source (SVG) and the app .ico
+packaging/            MSIX manifest template and Store images
+scripts/              PowerShell cleaner, icon renderer, MSIX packer
 ```
 
 ## Contributing
