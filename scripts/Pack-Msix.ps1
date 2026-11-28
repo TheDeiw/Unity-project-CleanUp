@@ -6,13 +6,15 @@
   The package is not signed: the Store signs it on submission. Take IdentityName, Publisher and
   PublisherDisplayName from Partner Center → your app → Product identity.
 
+  The defaults are this app's Store identity; forks publishing their own package pass their own values.
+
 .EXAMPLE
-  ./scripts/Pack-Msix.ps1 -Version 1.1.0 -IdentityName 12345Name.UnityProjectCleanUp -Publisher 'CN=XXXXXXXX-XXXX-...' -PublisherDisplayName 'Name'
+  ./scripts/Pack-Msix.ps1 -Version 1.1.0
 #>
 param(
     [string]$Version = '1.0.0',
     [string]$IdentityName = 'TheDeiw.UnityProjectCleanUp',
-    [string]$Publisher = 'CN=TheDeiw',
+    [string]$Publisher = 'CN=02EE7233-504D-4455-B106-B13DBD7E600E',
     [string]$PublisherDisplayName = 'TheDeiw',
     [string]$DisplayName = 'Unity Project CleanUp'
 )

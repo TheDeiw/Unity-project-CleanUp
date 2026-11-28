@@ -87,11 +87,13 @@ dotnet publish src/UnityCleanUp -c Release -r win-x64 -o publish
 
 ## Microsoft Store package
 
-[`scripts/Pack-Msix.ps1`](scripts/Pack-Msix.ps1) builds an unsigned `publish/UnityCleanUp-<version>.msix` for upload to Partner Center (the Store signs it). It needs the Windows 10/11 SDK. Pass the values from **Partner Center → your app → Product identity**:
+[`scripts/Pack-Msix.ps1`](scripts/Pack-Msix.ps1) builds an unsigned `publish/UnityCleanUp-<version>.msix` for upload to Partner Center (the Store signs it). It needs the Windows 10/11 SDK. The script's defaults are this app's Store identity:
 
 ```powershell
-./scripts/Pack-Msix.ps1 -Version 1.1.0 -IdentityName '<Package/Identity/Name>' -Publisher '<Package/Identity/Publisher>' -PublisherDisplayName '<Publisher display name>'
+./scripts/Pack-Msix.ps1 -Version 1.1.0
 ```
+
+Publishing your own fork? Pass `-IdentityName`, `-Publisher` and `-PublisherDisplayName` from **Partner Center → your app → Product identity**.
 
 The icon lives in [`assets/icon.svg`](assets/icon.svg). After editing it, regenerate `assets/icon.ico` and the package images with `pwsh -STA -File scripts/Render-Icon.ps1`.
 
