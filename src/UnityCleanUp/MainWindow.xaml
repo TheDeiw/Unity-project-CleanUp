@@ -49,6 +49,26 @@
                   AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" CanUserResizeRows="False"
                   HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Single"
                   SelectionChanged="ProjectGrid_SelectionChanged" VirtualizingPanel.ScrollUnit="Pixel">
+            <!-- Rows are not selectable (checkboxes are): no selection colors, no focus rectangle on cells. -->
+            <DataGrid.Resources>
+                <SolidColorBrush x:Key="DataGridRowSelectedBackgroundThemeBrush" Color="Transparent" />
+                <SolidColorBrush x:Key="DataGridRowSelectedForegroundThemeBrush" Color="White" />
+            </DataGrid.Resources>
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="OverridesDefaultStyle" Value="True" />
+                    <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="DataGridCell">
+                                <Border Background="Transparent">
+                                    <ContentPresenter />
+                                </Border>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </DataGrid.CellStyle>
             <DataGrid.Columns>
                 <DataGridTemplateColumn Width="44" CanUserResize="False" CanUserSort="False">
                     <DataGridTemplateColumn.Header>
