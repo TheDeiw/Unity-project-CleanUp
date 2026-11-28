@@ -24,6 +24,10 @@
 
 ![Unity Project CleanUp](docs/screenshot.png)
 
+| Every delete asks first | Built-in guide (**?**) |
+| --- | --- |
+| ![Confirmation before a full clean of two projects](docs/screenshot-confirm.png) | ![The How it works guide](docs/screenshot-help.png) |
+
 ## Why
 
 Every Unity project keeps a `Library` folder that Unity can rebuild from your `Assets`, `Packages` and `ProjectSettings`. It grows quietly: `Library\Bee`, the build cache, alone often reaches 5–10 GB on projects you have built a few times. Old projects you are not working on keep all of it.
@@ -115,6 +119,10 @@ scripts/              icon renderer, MSIX packer
 ## Contributing
 
 Issues and pull requests are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Privacy
+
+The app collects no data and makes no network connections. See [PRIVACY.md](PRIVACY.md).
 
 ## License
 
