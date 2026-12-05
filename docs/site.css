@@ -75,10 +75,6 @@ img, video { display: block; max-width: 100%; height: auto; }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .btn.primary { background: var(--accent); color: #0b1a24; border-color: transparent; }
 .btn.primary:hover { background: #7dd3ff; }
-.btn[aria-disabled="true"] { opacity: 0.6; cursor: default; }
-.btn[aria-disabled="true"]:hover { border-color: var(--card-border); }
-.btn .soon { font-size: 12px; font-weight: 400; color: var(--muted); }
-.btn.primary .soon { color: rgba(11, 26, 36, 0.7); }
 
 /* Hero */
 .hero { padding: 72px 0 48px; text-align: center; }
