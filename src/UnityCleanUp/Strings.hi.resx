@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Auto" xml:space="preserve"><value>स्वचालित</value></data>
+  <data name="Language" xml:space="preserve"><value>भाषा</value></data>
+  <data name="BrowseTitle" xml:space="preserve"><value>Unity प्रोजेक्ट वाला फ़ोल्डर चुनें</value></data>
+  <data name="FolderTip" xml:space="preserve"><value>Unity प्रोजेक्ट खोजने का फ़ोल्डर। सबफ़ोल्डर भी खोजे जाते हैं।</value></data>
+  <data name="FolderName" xml:space="preserve"><value>विश्लेषण के लिए फ़ोल्डर</value></data>
+  <data name="Browse" xml:space="preserve"><value>ब्राउज़ करें…</value></data>
+  <data name="Analyze" xml:space="preserve"><value>विश्लेषण करें</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>यह कैसे काम करता है</value></data>
+  <data name="StartHint" xml:space="preserve"><value>अपने Unity प्रोजेक्ट वाला फ़ोल्डर चुनें और “विश्लेषण करें” दबाएँ।</value></data>
+  <data name="Cancel" xml:space="preserve"><value>रद्द करें</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>सभी प्रोजेक्ट चुनें</value></data>
+  <data name="ColProject" xml:space="preserve"><value>प्रोजेक्ट</value></data>
+  <data name="ColSize" xml:space="preserve"><value>आकार</value></data>
+  <data name="ColCache" xml:space="preserve"><value>कैश</value></data>
+  <data name="SizeTip" xml:space="preserve"><value>पट्टी दिखाती है कि प्रोजेक्ट का कितना हिस्सा हटाने योग्य कैश है।</value></data>
+  <data name="BuildCache" xml:space="preserve"><value>बिल्ड कैश</value></data>
+  <data name="AllCache" xml:space="preserve"><value>सारा कैश</value></data>
+  <data name="LightClean" xml:space="preserve"><value>हल्की सफ़ाई</value></data>
+  <data name="FullClean" xml:space="preserve"><value>पूरी सफ़ाई</value></data>
+  <data name="ExplainBuild" xml:space="preserve"><value>(Library\Bee): कंपाइल की गई स्क्रिप्ट और बिल्ड फ़ाइलें। हल्की सफ़ाई इन्हें हटाती है; प्रोजेक्ट बिना दोबारा इम्पोर्ट के खुलता है और अगला बिल्ड धीमा होता है।</value></data>
+  <data name="ExplainAll" xml:space="preserve"><value>(Library, Temp, obj, Logs): वह सब जिसे Unity दोबारा बना सकता है। पूरी सफ़ाई सबसे ज़्यादा जगह खाली करती है; अगली बार खोलने पर Unity प्रोजेक्ट दोबारा इम्पोर्ट करता है।</value></data>
+  <data name="LightSelected" xml:space="preserve"><value>चयनित की हल्की सफ़ाई</value></data>
+  <data name="FullSelected" xml:space="preserve"><value>चयनित की पूरी सफ़ाई</value></data>
+  <data name="FolderNotFound" xml:space="preserve"><value>फ़ोल्डर नहीं मिला। कोई मौजूद फ़ोल्डर चुनें।</value></data>
+  <data name="Searching" xml:space="preserve"><value>प्रोजेक्ट खोज रहे हैं… {0} मिले  ·  {1}</value></data>
+  <data name="NoProjects" xml:space="preserve"><value>इस फ़ोल्डर में कोई Unity प्रोजेक्ट नहीं मिला।</value></data>
+  <data name="Measuring" xml:space="preserve"><value>प्रोजेक्ट का आकार माप रहे हैं: {0}…</value></data>
+  <data name="Measured" xml:space="preserve"><value>{1} में से {0} मापे गए  ·  {2}</value></data>
+  <data name="Found" xml:space="preserve"><value>Unity प्रोजेक्ट मिले: {0}। चुनें कि क्या साफ़ करना है।</value></data>
+  <data name="AnalysisCancelled" xml:space="preserve"><value>विश्लेषण रद्द किया गया।</value></data>
+  <data name="CouldNotRead" xml:space="preserve"><value>पढ़ा नहीं जा सका</value></data>
+  <data name="NotMeasured" xml:space="preserve"><value>मापा नहीं गया</value></data>
+  <data name="MeasuringShort" xml:space="preserve"><value>माप रहे हैं…</value></data>
+  <data name="OpenInUnity" xml:space="preserve"><value>Unity में खुला है</value></data>
+  <data name="IsCache" xml:space="preserve"><value>{0}% कैश है</value></data>
+  <data name="NoBuildCache" xml:space="preserve"><value>हटाने के लिए कोई बिल्ड कैश नहीं।</value></data>
+  <data name="BuildTip" xml:space="preserve"><value>Library\Bee हटाता है ({0})। बिना दोबारा इम्पोर्ट के खुलता है; अगला बिल्ड धीमा होगा।</value></data>
+  <data name="NothingToClean" xml:space="preserve"><value>साफ़ करने के लिए कुछ नहीं।</value></data>
+  <data name="FullTip" xml:space="preserve"><value>Library, Temp, obj और Logs हटाता है ({0})। अगली बार खोलने पर Unity दोबारा इम्पोर्ट करता है।</value></data>
+  <data name="IsOpenStatus" xml:space="preserve"><value>“{0}” Unity में खुला है। पहले इसे बंद करें।</value></data>
+  <data name="ProjectsCount" xml:space="preserve"><value>चयनित प्रोजेक्ट ({0})</value></data>
+  <data name="FullConfirm" xml:space="preserve"><value>{0} में Library, Temp, obj और Logs हटाएँ?
+
+{1} जगह खाली होगी। आपके एसेट, सीन और सेटिंग सुरक्षित रहेंगे, पर अगली बार Unity पूरा दोबारा इम्पोर्ट करेगा।</value></data>
+  <data name="LightConfirm" xml:space="preserve"><value>{0} का बिल्ड कैश (Library\Bee) हटाएँ?
+
+{1} जगह खाली होगी। दोबारा इम्पोर्ट की ज़रूरत नहीं; स्क्रिप्ट फिर कंपाइल होंगी और अगला बिल्ड ज़्यादा समय लेगा।</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Unity में खुले होने से छोड़े गए: {0}।</value></data>
+  <data name="Delete" xml:space="preserve"><value>हटाएँ</value></data>
+  <data name="GotIt" xml:space="preserve"><value>समझ गया</value></data>
+  <data name="Deleting" xml:space="preserve"><value>“{0}” में हटा रहे हैं…  {1} / {2}</value></data>
+  <data name="CancelledStatus" xml:space="preserve"><value>रद्द किया गया।</value></data>
+  <data name="Freed" xml:space="preserve"><value>{1} में {0} जगह खाली हुई।</value></data>
+  <data name="Failed" xml:space="preserve"><value>जो फ़ाइलें नहीं हट सकीं (उपयोग में या अनुमति नहीं): {0}।</value></data>
+  <data name="Stopped" xml:space="preserve"><value>{0} खाली करने के बाद सफ़ाई रुक गई: {1}</value></data>
+  <data name="HelpText" xml:space="preserve"><value>Unity हर प्रोजेक्ट में कैश रखता है और उसे Assets, Packages और ProjectSettings से दोबारा बना सकता है।
+
+बिल्ड कैश → हल्की सफ़ाई
+Library\Bee कंपाइल की गई स्क्रिप्ट और बिल्ड फ़ाइलें। हल्की सफ़ाई इन्हें हटाती है; प्रोजेक्ट बिना दोबारा इम्पोर्ट के खुलता है और अगला बिल्ड धीमा होता है।
+
+सारा कैश → पूरी सफ़ाई
+(Library, Temp, obj, Logs): वह सब जिसे Unity दोबारा बना सकता है। पूरी सफ़ाई सबसे ज़्यादा जगह खाली करती है; अगली बार खोलने पर Unity प्रोजेक्ट दोबारा इम्पोर्ट करता है। पूरी सफ़ाई के बाद सक्रिय बिल्ड प्लेटफ़ॉर्म और आख़िरी खुला सीन रीसेट हो जाते हैं।
+
+कभी नहीं छुआ जाता
+Assets, Packages, ProjectSettings और UserSettings।
+
+सुझाव
+• Unity में खुले प्रोजेक्ट छोड़ दिए जाते हैं। पहले एडिटर बंद करें।
+• एक साथ साफ़ करने के लिए कई प्रोजेक्ट चुनें।
+• आकार के नीचे की पट्टी कैश का हिस्सा दिखाती है।</value></data>
+  <data name="Menu" xml:space="preserve"><value>मेनू</value></data>
+  <data name="NavProjects" xml:space="preserve"><value>प्रोजेक्ट</value></data>
+  <data name="NavCaches" xml:space="preserve"><value>ग्लोबल कैश</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>फ़ोल्डर खोलें</value></data>
+  <data name="Clean" xml:space="preserve"><value>साफ़ करें</value></data>
+  <data name="CachesTotal" xml:space="preserve"><value>ग्लोबल कैश {0} जगह लेते हैं।</value></data>
+  <data name="CacheConfirm" xml:space="preserve"><value>“{0}” हटाएँ? {1} जगह खाली होगी।</value></data>
+  <data name="UnityRunning" xml:space="preserve"><value>पहले Unity एडिटर बंद करें।</value></data>
+  <data name="AssetStoreName" xml:space="preserve"><value>Asset Store डाउनलोड</value></data>
+  <data name="AssetStoreDesc" xml:space="preserve"><value>डाउनलोड की गई .unitypackage फ़ाइलें। Package Manager से दोबारा डाउनलोड कर सकते हैं; स्टोर से हटाए गए एसेट शायद वापस न मिलें।</value></data>
+  <data name="PackagesName" xml:space="preserve"><value>पैकेज कैश</value></data>
+  <data name="PackagesDesc" xml:space="preserve"><value>सभी प्रोजेक्ट के साझा पैकेज। ज़रूरत पर Unity दोबारा डाउनलोड करता है; इंटरनेट चाहिए।</value></data>
+  <data name="GiName" xml:space="preserve"><value>लाइटिंग (GI) कैश</value></data>
+  <data name="GiDesc" xml:space="preserve"><value>ग्लोबल इल्यूमिनेशन डेटा। Unity इसे दोबारा बनाता है, इसलिए अगली लाइट बेकिंग धीमी होगी।</value></data>
+  <data name="PackageList" xml:space="preserve"><value>अलग-अलग पैकेज ({0})</value></data>
+</root>

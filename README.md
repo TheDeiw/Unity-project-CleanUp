@@ -25,6 +25,8 @@
 
 ![Unity Project CleanUp](docs/screenshot.png)
 
+![Global caches page with individual Asset Store packages](docs/screenshot-caches.png)
+
 | Every delete asks first | Built-in guide (**?**) |
 | --- | --- |
 | ![Confirmation before a full clean of two projects](docs/screenshot-confirm.png) | ![The How it works guide](docs/screenshot-help.png) |
@@ -45,11 +47,13 @@ Every Unity project keeps a `Library` folder that Unity can rebuild from your `A
   | **Full clean** | All cache: `Library`, `Temp`, `obj`, `Logs` | Everything Unity can regenerate. Frees the most; Unity reimports the project on next open, which can take from minutes to an hour. |
 
 - **Clean several projects at once.** Tick the checkboxes (or the header checkbox for all) and use **Light clean selected** / **Full clean selected**.
+- **Global caches.** A second page shows Unity's shared Asset Store downloads, package cache and lighting (GI) cache, and cleans each one. Asset Store packages are listed one by one and can be deleted individually. Projects and caches can be opened in File Explorer.
 - **Never freezes.** Scanning, measuring and deleting run in the background with a progress bar and a **Cancel** button.
 - **Safe by default.**
   - Projects open in the Unity Editor are detected and skipped.
   - Every delete asks for confirmation.
-  - Only the folders listed above are deleted. `Assets`, `Packages`, `ProjectSettings` and `UserSettings` are never touched.
+  - In projects only the folders listed above are deleted; on the Global caches page only Unity's three shared caches (or a single Asset Store package). `Assets`, `Packages`, `ProjectSettings` and `UserSettings` are never touched.
+- **11 languages**: English, Ukrainian, Chinese (Simplified), Hindi, Spanish, French, Arabic, Portuguese, Japanese, German and Korean. Follows the Windows language and can be switched in the side menu.
 - **Dark Windows 11 look** using the built-in WPF Fluent theme.
 
 ## Download
@@ -109,6 +113,8 @@ src/UnityCleanUp/
   ProjectScanner.cs   finds projects, measures sizes, detects projects open in Unity
   Cleaner.cs          deletes cache folders file by file with progress
   ProjectItem.cs      one row of the list
+  GlobalCache.cs      shared Unity caches and Asset Store packages
+  L.cs, Strings*.resx localization
   MainWindow.xaml(.cs) the UI
   ConfirmDialog.cs    dark-themed confirmation dialog
 tests/UnityCleanUp.Tests/  xUnit tests on throwaway fake projects

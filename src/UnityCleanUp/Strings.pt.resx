@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Auto" xml:space="preserve"><value>Automático</value></data>
+  <data name="Language" xml:space="preserve"><value>Idioma</value></data>
+  <data name="BrowseTitle" xml:space="preserve"><value>Escolha uma pasta com projetos Unity</value></data>
+  <data name="FolderTip" xml:space="preserve"><value>Pasta onde procurar projetos Unity. Subpastas também são verificadas.</value></data>
+  <data name="FolderName" xml:space="preserve"><value>Pasta a analisar</value></data>
+  <data name="Browse" xml:space="preserve"><value>Procurar…</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Analisar</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>Como funciona</value></data>
+  <data name="StartHint" xml:space="preserve"><value>Escolha a pasta dos seus projetos Unity e clique em Analisar.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Selecionar todos os projetos</value></data>
+  <data name="ColProject" xml:space="preserve"><value>Projeto</value></data>
+  <data name="ColSize" xml:space="preserve"><value>Tamanho</value></data>
+  <data name="ColCache" xml:space="preserve"><value>Cache</value></data>
+  <data name="SizeTip" xml:space="preserve"><value>A barra mostra quanto do projeto é cache que pode ser apagado.</value></data>
+  <data name="BuildCache" xml:space="preserve"><value>Cache de build</value></data>
+  <data name="AllCache" xml:space="preserve"><value>Todo o cache</value></data>
+  <data name="LightClean" xml:space="preserve"><value>Limpeza leve</value></data>
+  <data name="FullClean" xml:space="preserve"><value>Limpeza completa</value></data>
+  <data name="ExplainBuild" xml:space="preserve"><value>(Library\Bee): scripts compilados e arquivos de build. A limpeza leve o apaga; o projeto abre sem reimportar e o próximo build é mais lento.</value></data>
+  <data name="ExplainAll" xml:space="preserve"><value>(Library, Temp, obj, Logs): tudo o que o Unity pode recriar. A limpeza completa libera mais espaço; o Unity reimporta o projeto na próxima abertura.</value></data>
+  <data name="LightSelected" xml:space="preserve"><value>Limpeza leve (seleção)</value></data>
+  <data name="FullSelected" xml:space="preserve"><value>Limpeza completa (seleção)</value></data>
+  <data name="FolderNotFound" xml:space="preserve"><value>Pasta não encontrada. Escolha uma pasta existente.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Procurando projetos… {0} encontrados  ·  {1}</value></data>
+  <data name="NoProjects" xml:space="preserve"><value>Nenhum projeto Unity encontrado nesta pasta.</value></data>
+  <data name="Measuring" xml:space="preserve"><value>Medindo projetos: {0}…</value></data>
+  <data name="Measured" xml:space="preserve"><value>Medidos {0} de {1}  ·  {2}</value></data>
+  <data name="Found" xml:space="preserve"><value>Projetos Unity encontrados: {0}. Escolha o que limpar.</value></data>
+  <data name="AnalysisCancelled" xml:space="preserve"><value>Análise cancelada.</value></data>
+  <data name="CouldNotRead" xml:space="preserve"><value>Não foi possível ler</value></data>
+  <data name="NotMeasured" xml:space="preserve"><value>Não medido</value></data>
+  <data name="MeasuringShort" xml:space="preserve"><value>Medindo…</value></data>
+  <data name="OpenInUnity" xml:space="preserve"><value>aberto no Unity</value></data>
+  <data name="IsCache" xml:space="preserve"><value>{0}% é cache</value></data>
+  <data name="NoBuildCache" xml:space="preserve"><value>Não há cache de build.</value></data>
+  <data name="BuildTip" xml:space="preserve"><value>Apaga Library\Bee ({0}). Abre sem reimportar; o próximo build é mais lento.</value></data>
+  <data name="NothingToClean" xml:space="preserve"><value>Nada para limpar.</value></data>
+  <data name="FullTip" xml:space="preserve"><value>Apaga Library, Temp, obj e Logs ({0}). O Unity reimporta o projeto na próxima abertura.</value></data>
+  <data name="IsOpenStatus" xml:space="preserve"><value>"{0}" está aberto no Unity. Feche-o primeiro.</value></data>
+  <data name="ProjectsCount" xml:space="preserve"><value>projetos selecionados ({0})</value></data>
+  <data name="FullConfirm" xml:space="preserve"><value>Apagar Library, Temp, obj e Logs em {0}?
+
+Isso libera {1}. Seus assets, cenas e configurações não são alterados, mas o Unity reimportará tudo na próxima abertura.</value></data>
+  <data name="LightConfirm" xml:space="preserve"><value>Apagar o cache de build (Library\Bee) em {0}?
+
+Isso libera {1}. Não é preciso reimportar; os scripts são recompilados e o próximo build demora mais.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Ignorados por estarem abertos no Unity: {0}.</value></data>
+  <data name="Delete" xml:space="preserve"><value>Apagar</value></data>
+  <data name="GotIt" xml:space="preserve"><value>Entendi</value></data>
+  <data name="Deleting" xml:space="preserve"><value>Apagando em "{0}"…  {1} / {2}</value></data>
+  <data name="CancelledStatus" xml:space="preserve"><value>Cancelado.</value></data>
+  <data name="Freed" xml:space="preserve"><value>Liberados {0} em {1}.</value></data>
+  <data name="Failed" xml:space="preserve"><value>Arquivos que não puderam ser apagados (em uso ou sem acesso): {0}.</value></data>
+  <data name="Stopped" xml:space="preserve"><value>A limpeza parou após liberar {0}: {1}</value></data>
+  <data name="HelpText" xml:space="preserve"><value>O Unity mantém caches em cada projeto e pode recriá-los a partir de Assets, Packages e ProjectSettings.
+
+Cache de build → Limpeza leve
+Library\Bee scripts compilados e arquivos de build. A limpeza leve o apaga; o projeto abre sem reimportar e o próximo build é mais lento.
+
+Todo o cache → Limpeza completa
+(Library, Temp, obj, Logs): tudo o que o Unity pode recriar. A limpeza completa libera mais espaço; o Unity reimporta o projeto na próxima abertura. Após a limpeza completa, a plataforma de build ativa e a última cena aberta são redefinidas.
+
+Nunca alterados
+Assets, Packages, ProjectSettings e UserSettings.
+
+Dicas
+• Projetos abertos no Unity são ignorados. Feche o editor primeiro.
+• Marque vários projetos para limpá-los de uma vez.
+• A barra abaixo do tamanho mostra quanto é cache.</value></data>
+  <data name="Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="NavProjects" xml:space="preserve"><value>Projetos</value></data>
+  <data name="NavCaches" xml:space="preserve"><value>Caches globais</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Abrir pasta</value></data>
+  <data name="Clean" xml:space="preserve"><value>Limpar</value></data>
+  <data name="CachesTotal" xml:space="preserve"><value>Os caches globais ocupam {0}.</value></data>
+  <data name="CacheConfirm" xml:space="preserve"><value>Apagar "{0}"? Isso libera {1}.</value></data>
+  <data name="UnityRunning" xml:space="preserve"><value>Feche primeiro o editor do Unity.</value></data>
+  <data name="AssetStoreName" xml:space="preserve"><value>Downloads da Asset Store</value></data>
+  <data name="AssetStoreDesc" xml:space="preserve"><value>Arquivos .unitypackage baixados. Podem ser baixados de novo no Package Manager; assets removidos da loja podem não voltar.</value></data>
+  <data name="PackagesName" xml:space="preserve"><value>Cache de pacotes</value></data>
+  <data name="PackagesDesc" xml:space="preserve"><value>Pacotes compartilhados por todos os projetos. O Unity baixa de novo quando precisar; requer internet.</value></data>
+  <data name="GiName" xml:space="preserve"><value>Cache de iluminação (GI)</value></data>
+  <data name="GiDesc" xml:space="preserve"><value>Dados de iluminação global. O Unity os recria; o próximo bake de luz demora mais.</value></data>
+  <data name="PackageList" xml:space="preserve"><value>Pacotes individuais ({0})</value></data>
+</root>

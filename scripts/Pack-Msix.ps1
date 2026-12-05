@@ -12,7 +12,7 @@
   ./scripts/Pack-Msix.ps1 -Version 1.1.0
 #>
 param(
-    [string]$Version = '1.0.0',
+    [string]$Version = '1.1.0',
     [string]$IdentityName = 'TheDeiw.UnityProjectCleanUp',
     [string]$Publisher = 'CN=02EE7233-504D-4455-B106-B13DBD7E600E',
     [string]$PublisherDisplayName = 'TheDeiw',

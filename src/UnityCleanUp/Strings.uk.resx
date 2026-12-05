@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Auto" xml:space="preserve"><value>Авто</value></data>
+  <data name="Language" xml:space="preserve"><value>Мова</value></data>
+  <data name="BrowseTitle" xml:space="preserve"><value>Виберіть папку з Unity-проєктами</value></data>
+  <data name="FolderTip" xml:space="preserve"><value>Папка для пошуку Unity-проєктів. Підпапки теж перевіряються.</value></data>
+  <data name="FolderName" xml:space="preserve"><value>Папка для аналізу</value></data>
+  <data name="Browse" xml:space="preserve"><value>Огляд…</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Аналізувати</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>Як це працює</value></data>
+  <data name="StartHint" xml:space="preserve"><value>Виберіть папку зі своїми Unity-проєктами та натисніть «Аналізувати».</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Скасувати</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Вибрати всі проєкти</value></data>
+  <data name="ColProject" xml:space="preserve"><value>Проєкт</value></data>
+  <data name="ColSize" xml:space="preserve"><value>Розмір</value></data>
+  <data name="ColCache" xml:space="preserve"><value>Кеш</value></data>
+  <data name="SizeTip" xml:space="preserve"><value>Смужка показує, яку частину проєкту займає кеш, який можна видалити.</value></data>
+  <data name="BuildCache" xml:space="preserve"><value>Кеш збірки</value></data>
+  <data name="AllCache" xml:space="preserve"><value>Весь кеш</value></data>
+  <data name="LightClean" xml:space="preserve"><value>Легке очищення</value></data>
+  <data name="FullClean" xml:space="preserve"><value>Повне очищення</value></data>
+  <data name="ExplainBuild" xml:space="preserve"><value>(Library\Bee): скомпільовані скрипти й артефакти збірки. Легке очищення видаляє його; проєкт відкривається без реімпорту, а наступна збірка буде довшою.</value></data>
+  <data name="ExplainAll" xml:space="preserve"><value>(Library, Temp, obj, Logs): усе, що Unity може відновити. Повне очищення звільняє найбільше; під час наступного відкриття Unity реімпортує проєкт.</value></data>
+  <data name="LightSelected" xml:space="preserve"><value>Легке очищення вибраних</value></data>
+  <data name="FullSelected" xml:space="preserve"><value>Повне очищення вибраних</value></data>
+  <data name="FolderNotFound" xml:space="preserve"><value>Папку не знайдено. Виберіть наявну папку.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Пошук проєктів… знайдено {0}  ·  {1}</value></data>
+  <data name="NoProjects" xml:space="preserve"><value>У цій папці немає Unity-проєктів.</value></data>
+  <data name="Measuring" xml:space="preserve"><value>Підрахунок розмірів проєктів: {0}…</value></data>
+  <data name="Measured" xml:space="preserve"><value>Пораховано {0} з {1}  ·  {2}</value></data>
+  <data name="Found" xml:space="preserve"><value>Знайдено Unity-проєктів: {0}. Виберіть, що очистити.</value></data>
+  <data name="AnalysisCancelled" xml:space="preserve"><value>Аналіз скасовано.</value></data>
+  <data name="CouldNotRead" xml:space="preserve"><value>Не вдалося прочитати</value></data>
+  <data name="NotMeasured" xml:space="preserve"><value>Не пораховано</value></data>
+  <data name="MeasuringShort" xml:space="preserve"><value>Рахуємо…</value></data>
+  <data name="OpenInUnity" xml:space="preserve"><value>відкрито в Unity</value></data>
+  <data name="IsCache" xml:space="preserve"><value>{0}% — кеш</value></data>
+  <data name="NoBuildCache" xml:space="preserve"><value>Кешу збірки немає.</value></data>
+  <data name="BuildTip" xml:space="preserve"><value>Видаляє Library\Bee ({0}). Відкривається без реімпорту; наступна збірка довша.</value></data>
+  <data name="NothingToClean" xml:space="preserve"><value>Нічого очищати.</value></data>
+  <data name="FullTip" xml:space="preserve"><value>Видаляє Library, Temp, obj і Logs ({0}). Unity реімпортує проєкт під час наступного відкриття.</value></data>
+  <data name="IsOpenStatus" xml:space="preserve"><value>«{0}» відкрито в Unity. Спочатку закрийте його.</value></data>
+  <data name="ProjectsCount" xml:space="preserve"><value>вибраних проєктах ({0})</value></data>
+  <data name="FullConfirm" xml:space="preserve"><value>Видалити Library, Temp, obj і Logs у {0}?
+
+Звільниться {1}. Ассети, сцени й налаштування не зачіпаються, але під час наступного відкриття Unity повністю реімпортує проєкт.</value></data>
+  <data name="LightConfirm" xml:space="preserve"><value>Видалити кеш збірки (Library\Bee) у {0}?
+
+Звільниться {1}. Реімпорт не потрібен; скрипти перекомпілюються, а наступна збірка триватиме довше.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Пропущено, бо відкриті в Unity: {0}.</value></data>
+  <data name="Delete" xml:space="preserve"><value>Видалити</value></data>
+  <data name="GotIt" xml:space="preserve"><value>Зрозуміло</value></data>
+  <data name="Deleting" xml:space="preserve"><value>Видалення в «{0}»…  {1} / {2}</value></data>
+  <data name="CancelledStatus" xml:space="preserve"><value>Скасовано.</value></data>
+  <data name="Freed" xml:space="preserve"><value>Звільнено {0} у {1}.</value></data>
+  <data name="Failed" xml:space="preserve"><value>Не вдалося видалити файлів (зайняті або немає доступу): {0}.</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Очищення зупинено після звільнення {0}: {1}</value></data>
+  <data name="HelpText" xml:space="preserve"><value>Unity тримає кеш у кожному проєкті й може відновити його з Assets, Packages і ProjectSettings.
+
+Кеш збірки → Легке очищення
+Library\Bee скомпільовані скрипти й артефакти збірки. Легке очищення видаляє його; проєкт відкривається без реімпорту, а наступна збірка буде довшою.
+
+Весь кеш → Повне очищення
+(Library, Temp, obj, Logs): усе, що Unity може відновити. Повне очищення звільняє найбільше; під час наступного відкриття Unity реімпортує проєкт. Після повного очищення скидаються активна платформа збірки та остання відкрита сцена.
+
+Ніколи не зачіпається
+Assets, Packages, ProjectSettings і UserSettings.
+
+Поради
+• Проєкти, відкриті в Unity, пропускаються. Спочатку закрийте редактор.
+• Позначте кілька проєктів, щоб очистити їх разом.
+• Смужка під розміром показує частку кешу в проєкті.</value></data>
+  <data name="Menu" xml:space="preserve"><value>Меню</value></data>
+  <data name="NavProjects" xml:space="preserve"><value>Проєкти</value></data>
+  <data name="NavCaches" xml:space="preserve"><value>Глобальні кеші</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Відкрити папку</value></data>
+  <data name="Clean" xml:space="preserve"><value>Очистити</value></data>
+  <data name="CachesTotal" xml:space="preserve"><value>Глобальні кеші займають {0}.</value></data>
+  <data name="CacheConfirm" xml:space="preserve"><value>Видалити «{0}»? Звільниться {1}.</value></data>
+  <data name="UnityRunning" xml:space="preserve"><value>Спочатку закрийте редактор Unity.</value></data>
+  <data name="AssetStoreName" xml:space="preserve"><value>Завантаження з Asset Store</value></data>
+  <data name="AssetStoreDesc" xml:space="preserve"><value>Завантажені файли .unitypackage. Їх можна завантажити знову в Package Manager; ассети, прибрані з магазину, можуть не повернутися.</value></data>
+  <data name="PackagesName" xml:space="preserve"><value>Кеш пакетів</value></data>
+  <data name="PackagesDesc" xml:space="preserve"><value>Пакети, спільні для всіх проєктів. Unity завантажить їх знову за потреби; потрібен інтернет.</value></data>
+  <data name="GiName" xml:space="preserve"><value>Кеш освітлення (GI)</value></data>
+  <data name="GiDesc" xml:space="preserve"><value>Дані глобального освітлення. Unity створить їх знову, тож наступне запікання світла буде довшим.</value></data>
+  <data name="PackageList" xml:space="preserve"><value>Окремі пакети ({0})</value></data>
+</root>

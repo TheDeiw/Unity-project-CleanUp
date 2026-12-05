@@ -19,6 +19,16 @@
 
   <Resources>
     <Resource Language="en-us" />
+    <Resource Language="uk" />
+    <Resource Language="zh-Hans" />
+    <Resource Language="hi" />
+    <Resource Language="es" />
+    <Resource Language="fr" />
+    <Resource Language="ar" />
+    <Resource Language="pt-BR" />
+    <Resource Language="ja" />
+    <Resource Language="de" />
+    <Resource Language="ko" />
   </Resources>
 
   <Applications>

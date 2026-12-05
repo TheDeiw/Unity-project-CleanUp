@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Auto" xml:space="preserve"><value>Auto</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="BrowseTitle" xml:space="preserve"><value>Choose a folder with Unity projects</value></data>
+  <data name="FolderTip" xml:space="preserve"><value>Folder to search for Unity projects. Subfolders are searched too.</value></data>
+  <data name="FolderName" xml:space="preserve"><value>Folder to analyze</value></data>
+  <data name="Browse" xml:space="preserve"><value>Browse…</value></data>
+  <data name="Analyze" xml:space="preserve"><value>Analyze</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>How it works</value></data>
+  <data name="StartHint" xml:space="preserve"><value>Choose a folder with your Unity projects and press Analyze.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>Select all projects</value></data>
+  <data name="ColProject" xml:space="preserve"><value>Project</value></data>
+  <data name="ColSize" xml:space="preserve"><value>Size</value></data>
+  <data name="ColCache" xml:space="preserve"><value>Cache</value></data>
+  <data name="SizeTip" xml:space="preserve"><value>The bar shows how much of the project is cache that can be deleted.</value></data>
+  <data name="BuildCache" xml:space="preserve"><value>Build cache</value></data>
+  <data name="AllCache" xml:space="preserve"><value>All cache</value></data>
+  <data name="LightClean" xml:space="preserve"><value>Light clean</value></data>
+  <data name="FullClean" xml:space="preserve"><value>Full clean</value></data>
+  <data name="ExplainBuild" xml:space="preserve"><value>(Library\Bee): compiled scripts and build artifacts. Light clean deletes it; the project opens without a reimport and the next build is slower.</value></data>
+  <data name="ExplainAll" xml:space="preserve"><value>(Library, Temp, obj, Logs): everything Unity can regenerate. Full clean deletes it and frees the most; Unity reimports the project on next open.</value></data>
+  <data name="LightSelected" xml:space="preserve"><value>Light clean selected</value></data>
+  <data name="FullSelected" xml:space="preserve"><value>Full clean selected</value></data>
+  <data name="FolderNotFound" xml:space="preserve"><value>Folder not found. Choose an existing folder.</value></data>
+  <data name="Searching" xml:space="preserve"><value>Searching for projects… {0} found  ·  {1}</value></data>
+  <data name="NoProjects" xml:space="preserve"><value>No Unity projects found in this folder.</value></data>
+  <data name="Measuring" xml:space="preserve"><value>Measuring projects: {0}…</value></data>
+  <data name="Measured" xml:space="preserve"><value>Measured {0} of {1}  ·  {2}</value></data>
+  <data name="Found" xml:space="preserve"><value>Unity projects found: {0}. Pick what to clean.</value></data>
+  <data name="AnalysisCancelled" xml:space="preserve"><value>Analysis cancelled.</value></data>
+  <data name="CouldNotRead" xml:space="preserve"><value>Could not read</value></data>
+  <data name="NotMeasured" xml:space="preserve"><value>Not measured</value></data>
+  <data name="MeasuringShort" xml:space="preserve"><value>Measuring…</value></data>
+  <data name="OpenInUnity" xml:space="preserve"><value>open in Unity</value></data>
+  <data name="IsCache" xml:space="preserve"><value>{0}% is cache</value></data>
+  <data name="NoBuildCache" xml:space="preserve"><value>No build cache to clear.</value></data>
+  <data name="BuildTip" xml:space="preserve"><value>Deletes Library\Bee ({0}). Opens without a reimport; the next build is slower.</value></data>
+  <data name="NothingToClean" xml:space="preserve"><value>Nothing to clean.</value></data>
+  <data name="FullTip" xml:space="preserve"><value>Deletes Library, Temp, obj and Logs ({0}). Unity reimports the project on next open.</value></data>
+  <data name="IsOpenStatus" xml:space="preserve"><value>"{0}" is open in Unity. Close it first.</value></data>
+  <data name="ProjectsCount" xml:space="preserve"><value>selected projects ({0})</value></data>
+  <data name="FullConfirm" xml:space="preserve"><value>Delete Library, Temp, obj and Logs in {0}?
+
+This frees {1}. Your assets, scenes and settings are not touched, but Unity will fully reimport on next open.</value></data>
+  <data name="LightConfirm" xml:space="preserve"><value>Delete the build cache (Library\Bee) in {0}?
+
+This frees {1}. No reimport is needed; scripts recompile and the next build takes longer.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Skipped because open in Unity: {0}.</value></data>
+  <data name="Delete" xml:space="preserve"><value>Delete</value></data>
+  <data name="GotIt" xml:space="preserve"><value>Got it</value></data>
+  <data name="Deleting" xml:space="preserve"><value>Deleting in "{0}"…  {1} / {2}</value></data>
+  <data name="CancelledStatus" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="Freed" xml:space="preserve"><value>Freed {0} in {1}.</value></data>
+  <data name="Failed" xml:space="preserve"><value>Files that could not be deleted (in use or no access): {0}.</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Cleaning stopped after freeing {0}: {1}</value></data>
+  <data name="HelpText" xml:space="preserve"><value>Unity keeps caches inside every project and can rebuild them from Assets, Packages and ProjectSettings.
+
+Build cache → Light clean
+Library\Bee compiled scripts and build artifacts. Light clean deletes it; the project opens without a reimport and the next build is slower.
+
+All cache → Full clean
+(Library, Temp, obj, Logs): everything Unity can regenerate. Full clean deletes it and frees the most; Unity reimports the project on next open. After a full clean the active build platform and the last open scene reset.
+
+Never touched
+Assets, Packages, ProjectSettings and UserSettings.
+
+Tips
+• Projects open in Unity are skipped. Close the Editor first.
+• Tick several projects to clean them at once.
+• The bar under the size shows how much of the project is cache.</value></data>
+  <data name="Menu" xml:space="preserve"><value>Menu</value></data>
+  <data name="NavProjects" xml:space="preserve"><value>Projects</value></data>
+  <data name="NavCaches" xml:space="preserve"><value>Global caches</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="Clean" xml:space="preserve"><value>Clean</value></data>
+  <data name="CachesTotal" xml:space="preserve"><value>Global caches take {0}.</value></data>
+  <data name="CacheConfirm" xml:space="preserve"><value>Delete "{0}"? This frees {1}.</value></data>
+  <data name="UnityRunning" xml:space="preserve"><value>Close the Unity Editor first.</value></data>
+  <data name="AssetStoreName" xml:space="preserve"><value>Asset Store downloads</value></data>
+  <data name="AssetStoreDesc" xml:space="preserve"><value>Downloaded .unitypackage files. You can download them again in Package Manager; assets removed from the store may not come back.</value></data>
+  <data name="PackagesName" xml:space="preserve"><value>Package cache</value></data>
+  <data name="PackagesDesc" xml:space="preserve"><value>Packages shared by all projects. Unity downloads them again when needed, which requires internet.</value></data>
+  <data name="GiName" xml:space="preserve"><value>Lighting (GI) cache</value></data>
+  <data name="GiDesc" xml:space="preserve"><value>Global illumination data. Unity rebuilds it, so the next light bake takes longer.</value></data>
+  <data name="PackageList" xml:space="preserve"><value>Individual packages ({0})</value></data>
+</root>

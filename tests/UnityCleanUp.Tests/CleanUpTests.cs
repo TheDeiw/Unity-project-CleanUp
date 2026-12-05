@@ -91,6 +91,76 @@ public sealed class CleanUpTests : IDisposable
     }
 
     [Fact]
+    public void DeleteFolder_RemovesCache_ButNotALinkedOne()
+    {
+        var cache = Path.Combine(root, "cache");
+        WriteFile(cache, @"sub\a.bin", 40);
+        var link = Path.Combine(root, "linked");
+        System.Diagnostics.Process.Start("cmd", $"/c mklink /J \"{link}\" \"{cache}\"").WaitForExit();
+
+        Assert.Equal(0, Cleaner.DeleteFolder(link).FreedBytes);
+        Assert.True(File.Exists(Path.Combine(cache, @"sub\a.bin")));
+        Directory.Delete(link);
+
+        Assert.Equal(40, Cleaner.DeleteFolder(cache).FreedBytes);
+        Assert.False(Directory.Exists(cache));
+    }
+
+    [Fact]
+    public void AssetPackages_AreListed_AndDeletedOneByOne()
+    {
+        var cache = Path.Combine(root, "store");
+        WriteFile(cache, @"PubA\Cat\Big.unitypackage", 50);
+        WriteFile(cache, @"PubB\Cat\Small.unitypackage", 5);
+        WriteFile(cache, @"PubB\Cat\notes.txt", 1);
+
+        var packages = GlobalCache.FindPackages(cache);
+        Assert.Equal(["Big", "Small"], packages.Select(p => p.Name));
+        Assert.Equal("PubA", packages[0].Publisher);
+
+        Assert.True(Cleaner.DeletePackage(cache, packages[0].Path));
+        Assert.Equal(["Small"], GlobalCache.FindPackages(cache).Select(p => p.Name));
+        Assert.Throws<ArgumentException>(() => Cleaner.DeletePackage(cache, Path.Combine(cache, @"PubB\Cat\notes.txt")));
+        Assert.Throws<ArgumentException>(() => Cleaner.DeletePackage(cache, Path.Combine(root, "other.unitypackage")));
+    }
+
+    [Fact]
+    public void Delete_DoesNotFollowJunctions()
+    {
+        var project = MakeProject("A");
+        var outside = Path.Combine(root, "outside");
+        WriteFile(outside, @"Bee\keep.bin", 10);
+        Directory.Delete(Path.Combine(project, "Library"), recursive: true);
+        var link = Path.Combine(project, "Library");
+        System.Diagnostics.Process.Start("cmd", $"/c mklink /J \"{link}\" \"{outside}\"").WaitForExit();
+        Assert.True(Directory.Exists(link));
+
+        Cleaner.Delete(project, ProjectScanner.FullCleanFolders);
+        Cleaner.Delete(project, ProjectScanner.BuildCacheFolders);
+
+        Assert.True(File.Exists(Path.Combine(outside, @"Bee\keep.bin")));
+        Directory.Delete(link); // remove the junction itself before cleanup
+    }
+
+    [Fact]
+    public void Translations_HaveAllKeysAndSamePlaceholders()
+    {
+        static Dictionary<string, string> Load(string code) =>
+            L.Resources.GetResourceSet(System.Globalization.CultureInfo.GetCultureInfo(code), true, tryParents: false)!
+                .Cast<System.Collections.DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string)e.Value!);
+        static string Holes(string s) => string.Join(",", System.Text.RegularExpressions.Regex.Matches(s, @"\{\d\}").Select(m => m.Value).Order());
+
+        var english = L.Resources.GetResourceSet(System.Globalization.CultureInfo.InvariantCulture, true, false)!
+            .Cast<System.Collections.DictionaryEntry>().ToDictionary(e => (string)e.Key, e => (string)e.Value!);
+        foreach (var code in L.Languages.Keys.Where(c => c is not "" and not "en"))
+        {
+            var translated = Load(code);
+            Assert.Equal(english.Keys.Order(), translated.Keys.Order());
+            foreach (var (key, text) in english) Assert.True(Holes(text) == Holes(translated[key]), $"{code}:{key}");
+        }
+    }
+
+    [Fact]
     public void IsOpenInUnity_DetectsLockedLockfile()
     {
         var project = MakeProject("A");

@@ -7,7 +7,7 @@ namespace UnityCleanUp;
 public static class ConfirmDialog
 {
     /// <summary>Shows a modal message. Pass <paramref name="cancelText"/> = null for a single-button info dialog.</summary>
-    public static bool Show(Window owner, string title, string message, string confirmText, string? cancelText = "Cancel")
+    public static bool Show(Window owner, string title, string message, string confirmText, string? cancelText)
     {
         var dialog = new Window
         {
@@ -18,6 +18,7 @@ public static class ConfirmDialog
             ResizeMode = ResizeMode.NoResize,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             ShowInTaskbar = false,
+            FlowDirection = owner.FlowDirection,
         };
 
         var confirm = new Button { Content = confirmText, IsDefault = true, MinWidth = 96 };
@@ -32,7 +33,13 @@ public static class ConfirmDialog
             confirm.IsCancel = true; // Esc closes an info dialog
 
         var content = new StackPanel { Margin = new Thickness(20) };
-        content.Children.Add(FormatMessage(message));
+        // Long translations scroll instead of pushing the buttons off a small screen.
+        content.Children.Add(new ScrollViewer
+        {
+            Content = FormatMessage(message),
+            VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+            MaxHeight = Math.Max(160, SystemParameters.WorkArea.Height - 180),
+        });
         content.Children.Add(buttons);
         dialog.Content = content;
 

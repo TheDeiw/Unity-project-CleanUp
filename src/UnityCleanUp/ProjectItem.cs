@@ -32,12 +32,12 @@ public sealed class ProjectItem(string path, string name, string unityVersion, b
         Changed();
     }
 
-    public string Details => IsOpen ? $"Unity {UnityVersion}  ·  open in Unity" : $"Unity {UnityVersion}";
-    public string TotalText => Error ?? (IsMeasured ? FormatBytes(Total) : "Measuring…");
+    public string Details => IsOpen ? $"Unity {UnityVersion}  ·  {L.T("OpenInUnity")}" : $"Unity {UnityVersion}";
+    public string TotalText => Error ?? (IsMeasured ? FormatBytes(Total) : L.T("MeasuringShort"));
 
     /// <summary>Share of the project that is cache, 0..1, for the size bar.</summary>
     public double CacheShare => Total == 0 ? 0 : (double)FullClean / Total;
-    public string CacheShareText => IsMeasured ? string.Create(CultureInfo.InvariantCulture, $"{CacheShare * 100:0}% is cache") : "";
+    public string CacheShareText => IsMeasured ? L.T("IsCache", Math.Round(CacheShare * 100)) : "";
 
     public string BuildCacheText => IsMeasured ? FormatBytes(BuildCache) : "…";
     public string FullCleanText => IsMeasured ? FormatBytes(FullClean) : "…";
@@ -46,13 +46,9 @@ public sealed class ProjectItem(string path, string name, string unityVersion, b
     public bool CanClearBuildCache => IsMeasured && !IsOpen && !IsLocked && BuildCache > 0;
     public bool CanFullClean => IsMeasured && !IsOpen && !IsLocked && FullClean > 0;
 
-    public string BuildCacheTip => BuildCache == 0
-        ? "No build cache to clear."
-        : $"Deletes Library\\Bee ({FormatBytes(BuildCache)}). Opens without a reimport; the next build is slower.";
+    public string BuildCacheTip => BuildCache == 0 ? L.T("NoBuildCache") : L.T("BuildTip", FormatBytes(BuildCache));
 
-    public string FullCleanTip => FullClean == 0
-        ? "Nothing to clean."
-        : $"Deletes Library, Temp, obj and Logs ({FormatBytes(FullClean)}). Unity reimports the project on next open.";
+    public string FullCleanTip => FullClean == 0 ? L.T("NothingToClean") : L.T("FullTip", FormatBytes(FullClean));
 
     /// <summary>Used as the row's accessible name by screen readers and UI automation.</summary>
     public override string ToString() => Name;

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Auto" xml:space="preserve"><value>自動</value></data>
+  <data name="Language" xml:space="preserve"><value>言語</value></data>
+  <data name="BrowseTitle" xml:space="preserve"><value>Unity プロジェクトのあるフォルダーを選択</value></data>
+  <data name="FolderTip" xml:space="preserve"><value>Unity プロジェクトを検索するフォルダー。サブフォルダーも検索します。</value></data>
+  <data name="FolderName" xml:space="preserve"><value>分析するフォルダー</value></data>
+  <data name="Browse" xml:space="preserve"><value>参照…</value></data>
+  <data name="Analyze" xml:space="preserve"><value>分析</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>仕組み</value></data>
+  <data name="StartHint" xml:space="preserve"><value>Unity プロジェクトのフォルダーを選んで「分析」を押してください。</value></data>
+  <data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>すべてのプロジェクトを選択</value></data>
+  <data name="ColProject" xml:space="preserve"><value>プロジェクト</value></data>
+  <data name="ColSize" xml:space="preserve"><value>サイズ</value></data>
+  <data name="ColCache" xml:space="preserve"><value>キャッシュ</value></data>
+  <data name="SizeTip" xml:space="preserve"><value>バーは削除できるキャッシュの割合を示します。</value></data>
+  <data name="BuildCache" xml:space="preserve"><value>ビルドキャッシュ</value></data>
+  <data name="AllCache" xml:space="preserve"><value>すべてのキャッシュ</value></data>
+  <data name="LightClean" xml:space="preserve"><value>軽いクリーン</value></data>
+  <data name="FullClean" xml:space="preserve"><value>完全クリーン</value></data>
+  <data name="ExplainBuild" xml:space="preserve"><value>(Library\Bee)：コンパイル済みスクリプトとビルド生成物。軽いクリーンで削除します。再インポートなしで開けますが、次のビルドは遅くなります。</value></data>
+  <data name="ExplainAll" xml:space="preserve"><value>(Library、Temp、obj、Logs)：Unity が再生成できるすべて。完全クリーンは最も多く空けます。次に開くと Unity が再インポートします。</value></data>
+  <data name="LightSelected" xml:space="preserve"><value>選択を軽くクリーン</value></data>
+  <data name="FullSelected" xml:space="preserve"><value>選択を完全クリーン</value></data>
+  <data name="FolderNotFound" xml:space="preserve"><value>フォルダーが見つかりません。既存のフォルダーを選んでください。</value></data>
+  <data name="Searching" xml:space="preserve"><value>プロジェクトを検索中…{0} 件  ·  {1}</value></data>
+  <data name="NoProjects" xml:space="preserve"><value>このフォルダーに Unity プロジェクトはありません。</value></data>
+  <data name="Measuring" xml:space="preserve"><value>サイズを計算中：{0} 件…</value></data>
+  <data name="Measured" xml:space="preserve"><value>{0}/{1} 件を計算  ·  {2}</value></data>
+  <data name="Found" xml:space="preserve"><value>Unity プロジェクト：{0} 件。クリーンする対象を選んでください。</value></data>
+  <data name="AnalysisCancelled" xml:space="preserve"><value>分析をキャンセルしました。</value></data>
+  <data name="CouldNotRead" xml:space="preserve"><value>読み取れません</value></data>
+  <data name="NotMeasured" xml:space="preserve"><value>未計算</value></data>
+  <data name="MeasuringShort" xml:space="preserve"><value>計算中…</value></data>
+  <data name="OpenInUnity" xml:space="preserve"><value>Unity で使用中</value></data>
+  <data name="IsCache" xml:space="preserve"><value>キャッシュ {0}%</value></data>
+  <data name="NoBuildCache" xml:space="preserve"><value>ビルドキャッシュはありません。</value></data>
+  <data name="BuildTip" xml:space="preserve"><value>Library\Bee（{0}）を削除。再インポートなしで開けますが、次のビルドは遅くなります。</value></data>
+  <data name="NothingToClean" xml:space="preserve"><value>クリーンするものはありません。</value></data>
+  <data name="FullTip" xml:space="preserve"><value>Library、Temp、obj、Logs（{0}）を削除。次に開くと再インポートされます。</value></data>
+  <data name="IsOpenStatus" xml:space="preserve"><value>「{0}」は Unity で開かれています。先に閉じてください。</value></data>
+  <data name="ProjectsCount" xml:space="preserve"><value>選択した {0} 件</value></data>
+  <data name="FullConfirm" xml:space="preserve"><value>{0} の Library、Temp、obj、Logs を削除しますか？
+
+{1} 空きます。アセット、シーン、設定はそのままですが、次に開くと完全に再インポートされます。</value></data>
+  <data name="LightConfirm" xml:space="preserve"><value>{0} のビルドキャッシュ (Library\Bee) を削除しますか？
+
+{1} 空きます。再インポートは不要です。スクリプトは再コンパイルされ、次のビルドは長くなります。</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Unity で使用中のためスキップ：{0} 件。</value></data>
+  <data name="Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="GotIt" xml:space="preserve"><value>OK</value></data>
+  <data name="Deleting" xml:space="preserve"><value>「{0}」を削除中…  {1} / {2}</value></data>
+  <data name="CancelledStatus" xml:space="preserve"><value>キャンセルしました。</value></data>
+  <data name="Freed" xml:space="preserve"><value>{1} で {0} 空けました。</value></data>
+  <data name="Failed" xml:space="preserve"><value>削除できなかったファイル（使用中またはアクセス不可）：{0} 件。</value></data>
+  <data name="Stopped" xml:space="preserve"><value>{0} 空けた後で停止しました：{1}</value></data>
+  <data name="HelpText" xml:space="preserve"><value>Unity は各プロジェクトにキャッシュを保持し、Assets、Packages、ProjectSettings から再生成できます。
+
+ビルドキャッシュ → 軽いクリーン
+Library\Bee コンパイル済みスクリプトとビルド生成物。軽いクリーンで削除します。再インポートなしで開けますが、次のビルドは遅くなります。
+
+すべてのキャッシュ → 完全クリーン
+(Library、Temp、obj、Logs)：Unity が再生成できるすべて。完全クリーンは最も多く空けます。次に開くと Unity が再インポートします。 完全クリーン後は、アクティブなビルドプラットフォームと最後に開いたシーンがリセットされます。
+
+変更しないもの
+Assets、Packages、ProjectSettings、UserSettings。
+
+ヒント
+• Unity で開いているプロジェクトはスキップします。先にエディターを閉じてください。
+• 複数選択するとまとめてクリーンできます。
+• サイズの下のバーはキャッシュの割合です。</value></data>
+  <data name="Menu" xml:space="preserve"><value>メニュー</value></data>
+  <data name="NavProjects" xml:space="preserve"><value>プロジェクト</value></data>
+  <data name="NavCaches" xml:space="preserve"><value>グローバルキャッシュ</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>フォルダーを開く</value></data>
+  <data name="Clean" xml:space="preserve"><value>クリーン</value></data>
+  <data name="CachesTotal" xml:space="preserve"><value>グローバルキャッシュ：{0}。</value></data>
+  <data name="CacheConfirm" xml:space="preserve"><value>「{0}」を削除しますか？{1} 空きます。</value></data>
+  <data name="UnityRunning" xml:space="preserve"><value>先に Unity エディターを閉じてください。</value></data>
+  <data name="AssetStoreName" xml:space="preserve"><value>Asset Store のダウンロード</value></data>
+  <data name="AssetStoreDesc" xml:space="preserve"><value>ダウンロード済みの .unitypackage。Package Manager で再取得できます。ストアから削除されたアセットは戻らない場合があります。</value></data>
+  <data name="PackagesName" xml:space="preserve"><value>パッケージキャッシュ</value></data>
+  <data name="PackagesDesc" xml:space="preserve"><value>全プロジェクト共通のパッケージ。必要に応じて再ダウンロードします（要インターネット）。</value></data>
+  <data name="GiName" xml:space="preserve"><value>ライティング (GI) キャッシュ</value></data>
+  <data name="GiDesc" xml:space="preserve"><value>グローバルイルミネーションのデータ。再生成されるため、次のライトベイクは長くなります。</value></data>
+  <data name="PackageList" xml:space="preserve"><value>個別のパッケージ（{0}）</value></data>
+</root>

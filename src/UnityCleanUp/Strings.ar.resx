@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Auto" xml:space="preserve"><value>تلقائي</value></data>
+  <data name="Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="BrowseTitle" xml:space="preserve"><value>اختر مجلدًا يحتوي على مشاريع Unity</value></data>
+  <data name="FolderTip" xml:space="preserve"><value>المجلد الذي سيتم البحث فيه عن مشاريع Unity، بما في ذلك المجلدات الفرعية.</value></data>
+  <data name="FolderName" xml:space="preserve"><value>المجلد المراد تحليله</value></data>
+  <data name="Browse" xml:space="preserve"><value>استعراض…</value></data>
+  <data name="Analyze" xml:space="preserve"><value>تحليل</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>كيف يعمل</value></data>
+  <data name="StartHint" xml:space="preserve"><value>اختر مجلد مشاريع Unity ثم اضغط «تحليل».</value></data>
+  <data name="Cancel" xml:space="preserve"><value>إلغاء</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>تحديد كل المشاريع</value></data>
+  <data name="ColProject" xml:space="preserve"><value>المشروع</value></data>
+  <data name="ColSize" xml:space="preserve"><value>الحجم</value></data>
+  <data name="ColCache" xml:space="preserve"><value>ذاكرة التخزين المؤقت</value></data>
+  <data name="SizeTip" xml:space="preserve"><value>يوضح الشريط نسبة ذاكرة التخزين المؤقت القابلة للحذف في المشروع.</value></data>
+  <data name="BuildCache" xml:space="preserve"><value>ذاكرة البناء المؤقتة</value></data>
+  <data name="AllCache" xml:space="preserve"><value>كل الذاكرة المؤقتة</value></data>
+  <data name="LightClean" xml:space="preserve"><value>تنظيف خفيف</value></data>
+  <data name="FullClean" xml:space="preserve"><value>تنظيف كامل</value></data>
+  <data name="ExplainBuild" xml:space="preserve"><value>(Library\Bee): النصوص البرمجية المترجمة وملفات البناء. يحذفها التنظيف الخفيف؛ يُفتح المشروع دون إعادة استيراد ويكون البناء التالي أبطأ.</value></data>
+  <data name="ExplainAll" xml:space="preserve"><value>(Library, Temp, obj, Logs): كل ما يمكن لـ Unity إعادة إنشائه. يحرر التنظيف الكامل أكبر مساحة؛ ويعيد Unity استيراد المشروع عند فتحه التالي.</value></data>
+  <data name="LightSelected" xml:space="preserve"><value>تنظيف خفيف للمحدد</value></data>
+  <data name="FullSelected" xml:space="preserve"><value>تنظيف كامل للمحدد</value></data>
+  <data name="FolderNotFound" xml:space="preserve"><value>المجلد غير موجود. اختر مجلدًا موجودًا.</value></data>
+  <data name="Searching" xml:space="preserve"><value>جارٍ البحث عن المشاريع… تم العثور على {0}  ·  {1}</value></data>
+  <data name="NoProjects" xml:space="preserve"><value>لم يتم العثور على مشاريع Unity في هذا المجلد.</value></data>
+  <data name="Measuring" xml:space="preserve"><value>جارٍ حساب حجم المشاريع: {0}…</value></data>
+  <data name="Measured" xml:space="preserve"><value>تم حساب {0} من {1}  ·  {2}</value></data>
+  <data name="Found" xml:space="preserve"><value>مشاريع Unity التي تم العثور عليها: {0}. اختر ما تريد تنظيفه.</value></data>
+  <data name="AnalysisCancelled" xml:space="preserve"><value>تم إلغاء التحليل.</value></data>
+  <data name="CouldNotRead" xml:space="preserve"><value>تعذرت القراءة</value></data>
+  <data name="NotMeasured" xml:space="preserve"><value>لم يُحسب</value></data>
+  <data name="MeasuringShort" xml:space="preserve"><value>جارٍ الحساب…</value></data>
+  <data name="OpenInUnity" xml:space="preserve"><value>مفتوح في Unity</value></data>
+  <data name="IsCache" xml:space="preserve"><value>{0}% ذاكرة مؤقتة</value></data>
+  <data name="NoBuildCache" xml:space="preserve"><value>لا توجد ذاكرة بناء مؤقتة لحذفها.</value></data>
+  <data name="BuildTip" xml:space="preserve"><value>يحذف Library\Bee ({0}). يُفتح دون إعادة استيراد؛ البناء التالي أبطأ.</value></data>
+  <data name="NothingToClean" xml:space="preserve"><value>لا يوجد ما يمكن تنظيفه.</value></data>
+  <data name="FullTip" xml:space="preserve"><value>يحذف Library وTemp وobj وLogs ({0}). يعيد Unity استيراد المشروع عند فتحه.</value></data>
+  <data name="IsOpenStatus" xml:space="preserve"><value>«{0}» مفتوح في Unity. أغلقه أولًا.</value></data>
+  <data name="ProjectsCount" xml:space="preserve"><value>المشاريع المحددة ({0})</value></data>
+  <data name="FullConfirm" xml:space="preserve"><value>حذف Library وTemp وobj وLogs في {0}؟
+
+سيتم تحرير {1}. لن تتأثر الأصول والمشاهد والإعدادات، لكن Unity سيعيد الاستيراد بالكامل عند الفتح التالي.</value></data>
+  <data name="LightConfirm" xml:space="preserve"><value>حذف ذاكرة البناء المؤقتة (Library\Bee) في {0}؟
+
+سيتم تحرير {1}. لا حاجة لإعادة الاستيراد؛ تُترجم النصوص من جديد ويستغرق البناء التالي وقتًا أطول.</value></data>
+  <data name="Skipped" xml:space="preserve"><value>تم التخطي لأنها مفتوحة في Unity: {0}.</value></data>
+  <data name="Delete" xml:space="preserve"><value>حذف</value></data>
+  <data name="GotIt" xml:space="preserve"><value>حسنًا</value></data>
+  <data name="Deleting" xml:space="preserve"><value>جارٍ الحذف في «{0}»…  {1} / {2}</value></data>
+  <data name="CancelledStatus" xml:space="preserve"><value>تم الإلغاء.</value></data>
+  <data name="Freed" xml:space="preserve"><value>تم تحرير {0} في {1}.</value></data>
+  <data name="Failed" xml:space="preserve"><value>ملفات تعذر حذفها (قيد الاستخدام أو لا صلاحية): {0}.</value></data>
+  <data name="Stopped" xml:space="preserve"><value>توقف التنظيف بعد تحرير {0}: {1}</value></data>
+  <data name="HelpText" xml:space="preserve"><value>يحتفظ Unity بذاكرة مؤقتة داخل كل مشروع ويمكنه إعادة إنشائها من Assets وPackages وProjectSettings.
+
+ذاكرة البناء المؤقتة ← تنظيف خفيف
+Library\Bee النصوص البرمجية المترجمة وملفات البناء. يحذفها التنظيف الخفيف؛ يُفتح المشروع دون إعادة استيراد ويكون البناء التالي أبطأ.
+
+كل الذاكرة المؤقتة ← تنظيف كامل
+(Library, Temp, obj, Logs): كل ما يمكن لـ Unity إعادة إنشائه. يحرر التنظيف الكامل أكبر مساحة؛ ويعيد Unity استيراد المشروع عند فتحه التالي. بعد التنظيف الكامل تُعاد منصة البناء النشطة وآخر مشهد مفتوح إلى الوضع الافتراضي.
+
+لا تُمَس أبدًا
+Assets وPackages وProjectSettings وUserSettings.
+
+نصائح
+• يتم تخطي المشاريع المفتوحة في Unity. أغلق المحرر أولًا.
+• حدد عدة مشاريع لتنظيفها دفعة واحدة.
+• يوضح الشريط أسفل الحجم نسبة الذاكرة المؤقتة.</value></data>
+  <data name="Menu" xml:space="preserve"><value>القائمة</value></data>
+  <data name="NavProjects" xml:space="preserve"><value>المشاريع</value></data>
+  <data name="NavCaches" xml:space="preserve"><value>ذاكرة التخزين العامة</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>فتح المجلد</value></data>
+  <data name="Clean" xml:space="preserve"><value>تنظيف</value></data>
+  <data name="CachesTotal" xml:space="preserve"><value>تشغل ذاكرة التخزين العامة {0}.</value></data>
+  <data name="CacheConfirm" xml:space="preserve"><value>حذف «{0}»؟ سيتم تحرير {1}.</value></data>
+  <data name="UnityRunning" xml:space="preserve"><value>أغلق محرر Unity أولًا.</value></data>
+  <data name="AssetStoreName" xml:space="preserve"><value>تنزيلات Asset Store</value></data>
+  <data name="AssetStoreDesc" xml:space="preserve"><value>ملفات ‎.unitypackage المنزلة. يمكن تنزيلها مجددًا من Package Manager؛ وقد لا تعود الأصول المحذوفة من المتجر.</value></data>
+  <data name="PackagesName" xml:space="preserve"><value>ذاكرة الحزم المؤقتة</value></data>
+  <data name="PackagesDesc" xml:space="preserve"><value>حزم مشتركة بين كل المشاريع. ينزلها Unity مجددًا عند الحاجة، ويتطلب ذلك الإنترنت.</value></data>
+  <data name="GiName" xml:space="preserve"><value>ذاكرة الإضاءة (GI)</value></data>
+  <data name="GiDesc" xml:space="preserve"><value>بيانات الإضاءة الشاملة. يعيد Unity إنشاءها، لذا يستغرق خبز الإضاءة التالي وقتًا أطول.</value></data>
+  <data name="PackageList" xml:space="preserve"><value>الحزم الفردية ({0})</value></data>
+</root>

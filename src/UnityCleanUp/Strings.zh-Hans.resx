@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Auto" xml:space="preserve"><value>自动</value></data>
+  <data name="Language" xml:space="preserve"><value>语言</value></data>
+  <data name="BrowseTitle" xml:space="preserve"><value>选择包含 Unity 项目的文件夹</value></data>
+  <data name="FolderTip" xml:space="preserve"><value>要搜索 Unity 项目的文件夹，包括子文件夹。</value></data>
+  <data name="FolderName" xml:space="preserve"><value>要分析的文件夹</value></data>
+  <data name="Browse" xml:space="preserve"><value>浏览…</value></data>
+  <data name="Analyze" xml:space="preserve"><value>分析</value></data>
+  <data name="HelpTitle" xml:space="preserve"><value>工作原理</value></data>
+  <data name="StartHint" xml:space="preserve"><value>选择包含 Unity 项目的文件夹，然后点击“分析”。</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="SelectAll" xml:space="preserve"><value>选择所有项目</value></data>
+  <data name="ColProject" xml:space="preserve"><value>项目</value></data>
+  <data name="ColSize" xml:space="preserve"><value>大小</value></data>
+  <data name="ColCache" xml:space="preserve"><value>缓存</value></data>
+  <data name="SizeTip" xml:space="preserve"><value>进度条表示项目中可删除缓存所占比例。</value></data>
+  <data name="BuildCache" xml:space="preserve"><value>构建缓存</value></data>
+  <data name="AllCache" xml:space="preserve"><value>全部缓存</value></data>
+  <data name="LightClean" xml:space="preserve"><value>轻度清理</value></data>
+  <data name="FullClean" xml:space="preserve"><value>完全清理</value></data>
+  <data name="ExplainBuild" xml:space="preserve"><value>(Library\Bee)：已编译的脚本和构建产物。轻度清理会删除它；项目打开时无需重新导入，下次构建会变慢。</value></data>
+  <data name="ExplainAll" xml:space="preserve"><value>(Library、Temp、obj、Logs)：Unity 可以重新生成的所有内容。完全清理释放空间最多；下次打开时 Unity 会重新导入项目。</value></data>
+  <data name="LightSelected" xml:space="preserve"><value>轻度清理所选</value></data>
+  <data name="FullSelected" xml:space="preserve"><value>完全清理所选</value></data>
+  <data name="FolderNotFound" xml:space="preserve"><value>找不到文件夹，请选择现有文件夹。</value></data>
+  <data name="Searching" xml:space="preserve"><value>正在搜索项目…已找到 {0}  ·  {1}</value></data>
+  <data name="NoProjects" xml:space="preserve"><value>此文件夹中未找到 Unity 项目。</value></data>
+  <data name="Measuring" xml:space="preserve"><value>正在计算项目大小：{0}…</value></data>
+  <data name="Measured" xml:space="preserve"><value>已计算 {0}/{1}  ·  {2}</value></data>
+  <data name="Found" xml:space="preserve"><value>找到 Unity 项目：{0}。请选择要清理的内容。</value></data>
+  <data name="AnalysisCancelled" xml:space="preserve"><value>分析已取消。</value></data>
+  <data name="CouldNotRead" xml:space="preserve"><value>无法读取</value></data>
+  <data name="NotMeasured" xml:space="preserve"><value>未计算</value></data>
+  <data name="MeasuringShort" xml:space="preserve"><value>计算中…</value></data>
+  <data name="OpenInUnity" xml:space="preserve"><value>已在 Unity 中打开</value></data>
+  <data name="IsCache" xml:space="preserve"><value>缓存占 {0}%</value></data>
+  <data name="NoBuildCache" xml:space="preserve"><value>没有可清理的构建缓存。</value></data>
+  <data name="BuildTip" xml:space="preserve"><value>删除 Library\Bee（{0}）。打开无需重新导入；下次构建较慢。</value></data>
+  <data name="NothingToClean" xml:space="preserve"><value>没有可清理的内容。</value></data>
+  <data name="FullTip" xml:space="preserve"><value>删除 Library、Temp、obj 和 Logs（{0}）。下次打开时 Unity 会重新导入项目。</value></data>
+  <data name="IsOpenStatus" xml:space="preserve"><value>“{0}”已在 Unity 中打开，请先关闭。</value></data>
+  <data name="ProjectsCount" xml:space="preserve"><value>所选项目（{0}）</value></data>
+  <data name="FullConfirm" xml:space="preserve"><value>删除 {0} 中的 Library、Temp、obj 和 Logs？
+
+将释放 {1}。资源、场景和设置不受影响，但下次打开时 Unity 会完整重新导入。</value></data>
+  <data name="LightConfirm" xml:space="preserve"><value>删除 {0} 中的构建缓存 (Library\Bee)？
+
+将释放 {1}。无需重新导入；脚本会重新编译，下次构建时间更长。</value></data>
+  <data name="Skipped" xml:space="preserve"><value>因在 Unity 中打开而跳过：{0}。</value></data>
+  <data name="Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="GotIt" xml:space="preserve"><value>知道了</value></data>
+  <data name="Deleting" xml:space="preserve"><value>正在删除“{0}”…  {1} / {2}</value></data>
+  <data name="CancelledStatus" xml:space="preserve"><value>已取消。</value></data>
+  <data name="Freed" xml:space="preserve"><value>已在 {1} 中释放 {0}。</value></data>
+  <data name="Failed" xml:space="preserve"><value>无法删除的文件（正在使用或无权限）：{0}。</value></data>
+  <data name="Stopped" xml:space="preserve"><value>清理在释放 {0} 后停止：{1}</value></data>
+  <data name="HelpText" xml:space="preserve"><value>Unity 在每个项目中保存缓存，并可根据 Assets、Packages 和 ProjectSettings 重新生成。
+
+构建缓存 → 轻度清理
+Library\Bee 已编译的脚本和构建产物。轻度清理会删除它；项目打开时无需重新导入，下次构建会变慢。
+
+全部缓存 → 完全清理
+(Library、Temp、obj、Logs)：Unity 可以重新生成的所有内容。完全清理释放空间最多；下次打开时 Unity 会重新导入项目。 完全清理后，当前构建平台和上次打开的场景会重置。
+
+绝不改动
+Assets、Packages、ProjectSettings 和 UserSettings。
+
+提示
+• 在 Unity 中打开的项目会被跳过，请先关闭编辑器。
+• 勾选多个项目可一次清理。
+• 大小下方的条表示缓存占比。</value></data>
+  <data name="Menu" xml:space="preserve"><value>菜单</value></data>
+  <data name="NavProjects" xml:space="preserve"><value>项目</value></data>
+  <data name="NavCaches" xml:space="preserve"><value>全局缓存</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>打开文件夹</value></data>
+  <data name="Clean" xml:space="preserve"><value>清理</value></data>
+  <data name="CachesTotal" xml:space="preserve"><value>全局缓存占用 {0}。</value></data>
+  <data name="CacheConfirm" xml:space="preserve"><value>删除“{0}”？将释放 {1}。</value></data>
+  <data name="UnityRunning" xml:space="preserve"><value>请先关闭 Unity 编辑器。</value></data>
+  <data name="AssetStoreName" xml:space="preserve"><value>Asset Store 下载内容</value></data>
+  <data name="AssetStoreDesc" xml:space="preserve"><value>已下载的 .unitypackage 文件。可在 Package Manager 中重新下载；已下架的资源可能无法找回。</value></data>
+  <data name="PackagesName" xml:space="preserve"><value>包缓存</value></data>
+  <data name="PackagesDesc" xml:space="preserve"><value>所有项目共享的包。需要时 Unity 会重新下载，需要联网。</value></data>
+  <data name="GiName" xml:space="preserve"><value>光照 (GI) 缓存</value></data>
+  <data name="GiDesc" xml:space="preserve"><value>全局光照数据。Unity 会重新生成，下次烘焙时间更长。</value></data>
+  <data name="PackageList" xml:space="preserve"><value>单个资源包（{0}）</value></data>
+</root>
