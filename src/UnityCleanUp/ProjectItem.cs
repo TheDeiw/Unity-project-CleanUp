@@ -53,6 +53,9 @@ public sealed class ProjectItem(string path, string name, string unityVersion, b
     /// <summary>Used as the row's accessible name by screen readers and UI automation.</summary>
     public override string ToString() => Name;
 
+    /// <summary>Re-reads every text, e.g. after a language change.</summary>
+    public void Refresh() => Changed();
+
     void Changed() => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
 
     public static string FormatBytes(long bytes) => bytes switch

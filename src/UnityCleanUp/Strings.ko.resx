@@ -89,4 +89,10 @@ Assets, Packages, ProjectSettings, UserSettings.
   <data name="GiName" xml:space="preserve"><value>라이팅(GI) 캐시</value></data>
   <data name="GiDesc" xml:space="preserve"><value>전역 조명 데이터입니다. Unity가 다시 만들며 다음 라이트 베이크가 오래 걸립니다.</value></data>
   <data name="PackageList" xml:space="preserve"><value>개별 패키지 ({0})</value></data>
+  <data name="Theme" xml:space="preserve"><value>테마</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Windows 설정 따르기</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>밝게</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>어둡게</value></data>
+  <data name="Rescan" xml:space="preserve"><value>다시 검사</value></data>
+  <data name="AnalyzedIn" xml:space="preserve"><value>{0}초 만에 분석했습니다.</value></data>
 </root>

@@ -89,4 +89,10 @@ Assets, Packages, ProjectSettings і UserSettings.
   <data name="GiName" xml:space="preserve"><value>Кеш освітлення (GI)</value></data>
   <data name="GiDesc" xml:space="preserve"><value>Дані глобального освітлення. Unity створить їх знову, тож наступне запікання світла буде довшим.</value></data>
   <data name="PackageList" xml:space="preserve"><value>Окремі пакети ({0})</value></data>
+  <data name="Theme" xml:space="preserve"><value>Тема</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Як у Windows</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Світла</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Темна</value></data>
+  <data name="Rescan" xml:space="preserve"><value>Оновити</value></data>
+  <data name="AnalyzedIn" xml:space="preserve"><value>Проаналізовано за {0} с.</value></data>
 </root>

@@ -89,4 +89,10 @@ Assets、Packages、ProjectSettings 和 UserSettings。
   <data name="GiName" xml:space="preserve"><value>光照 (GI) 缓存</value></data>
   <data name="GiDesc" xml:space="preserve"><value>全局光照数据。Unity 会重新生成，下次烘焙时间更长。</value></data>
   <data name="PackageList" xml:space="preserve"><value>单个资源包（{0}）</value></data>
+  <data name="Theme" xml:space="preserve"><value>主题</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>跟随 Windows</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>浅色</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>深色</value></data>
+  <data name="Rescan" xml:space="preserve"><value>重新扫描</value></data>
+  <data name="AnalyzedIn" xml:space="preserve"><value>分析用时 {0} 秒。</value></data>
 </root>

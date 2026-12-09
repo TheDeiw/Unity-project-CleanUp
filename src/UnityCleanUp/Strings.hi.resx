@@ -89,4 +89,10 @@ Assets, Packages, ProjectSettings और UserSettings।
   <data name="GiName" xml:space="preserve"><value>लाइटिंग (GI) कैश</value></data>
   <data name="GiDesc" xml:space="preserve"><value>ग्लोबल इल्यूमिनेशन डेटा। Unity इसे दोबारा बनाता है, इसलिए अगली लाइट बेकिंग धीमी होगी।</value></data>
   <data name="PackageList" xml:space="preserve"><value>अलग-अलग पैकेज ({0})</value></data>
+  <data name="Theme" xml:space="preserve"><value>थीम</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Windows सेटिंग के अनुसार</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>हल्की</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>गहरी</value></data>
+  <data name="Rescan" xml:space="preserve"><value>फिर से स्कैन करें</value></data>
+  <data name="AnalyzedIn" xml:space="preserve"><value>{0} सेकंड में विश्लेषण हुआ।</value></data>
 </root>

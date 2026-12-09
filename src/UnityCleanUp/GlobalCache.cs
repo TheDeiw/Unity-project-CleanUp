@@ -61,5 +61,8 @@ public sealed class GlobalCache(string key, string path) : INotifyPropertyChange
         ];
     }
 
+    /// <summary>Re-reads every text, e.g. after a language change.</summary>
+    public void Refresh() => Changed();
+
     void Changed() => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
 }

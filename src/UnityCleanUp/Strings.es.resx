@@ -89,4 +89,10 @@ Consejos
   <data name="GiName" xml:space="preserve"><value>Caché de iluminación (GI)</value></data>
   <data name="GiDesc" xml:space="preserve"><value>Datos de iluminación global. Unity los regenera; el siguiente horneado de luz tardará más.</value></data>
   <data name="PackageList" xml:space="preserve"><value>Paquetes individuales ({0})</value></data>
+  <data name="Theme" xml:space="preserve"><value>Tema</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Según Windows</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Claro</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Oscuro</value></data>
+  <data name="Rescan" xml:space="preserve"><value>Volver a analizar</value></data>
+  <data name="AnalyzedIn" xml:space="preserve"><value>Analizado en {0} s.</value></data>
 </root>

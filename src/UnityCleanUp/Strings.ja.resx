@@ -89,4 +89,10 @@ Assets、Packages、ProjectSettings、UserSettings。
   <data name="GiName" xml:space="preserve"><value>ライティング (GI) キャッシュ</value></data>
   <data name="GiDesc" xml:space="preserve"><value>グローバルイルミネーションのデータ。再生成されるため、次のライトベイクは長くなります。</value></data>
   <data name="PackageList" xml:space="preserve"><value>個別のパッケージ（{0}）</value></data>
+  <data name="Theme" xml:space="preserve"><value>テーマ</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Windows の設定に従う</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>ライト</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Rescan" xml:space="preserve"><value>再スキャン</value></data>
+  <data name="AnalyzedIn" xml:space="preserve"><value>{0} 秒で分析しました。</value></data>
 </root>

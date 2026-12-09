@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 
 namespace UnityCleanUp;
 
@@ -8,6 +8,8 @@ public partial class App : Application
     {
         base.OnStartup(e);
         L.Load();
+        Theme.Load();
+        SmoothScroll.Enable();
         new MainWindow().Show();
     }
 }

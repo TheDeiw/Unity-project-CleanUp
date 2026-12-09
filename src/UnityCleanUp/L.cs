@@ -1,7 +1,8 @@
 using System.Globalization;
-using System.IO;
 using System.Resources;
+using System.ComponentModel;
 using System.Windows;
+using System.Windows.Data;
 using System.Windows.Markup;
 
 namespace UnityCleanUp;
@@ -21,29 +22,30 @@ public static class L
 
     static readonly CultureInfo SystemCulture = CultureInfo.CurrentUICulture;
 
-    static readonly string SettingFile = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UnityCleanUp", "language.txt");
-
     public static string Saved { get; private set; } = "";
+
+    /// <summary>Native name of the language in use, for the language menu button.</summary>
+    public static string CurrentName
+    {
+        get
+        {
+            for (var c = CultureInfo.CurrentUICulture; c.Name != ""; c = c.Parent)
+                if (Languages.TryGetValue(c.Name, out var name)) return name;
+            return Languages["en"];
+        }
+    }
 
     public static FlowDirection Direction =>
         CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
 
-    public static void Load()
-    {
-        try { Apply(File.ReadAllText(SettingFile).Trim()); }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { Apply(""); }
-    }
+    public static void Load() => Apply(Settings.Read("language.txt"));
 
+    /// <summary>Switches the language and updates every {l:Loc} text in open windows.</summary>
     public static void Save(string code)
     {
         Apply(code);
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(SettingFile)!);
-            File.WriteAllText(SettingFile, Saved);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        Settings.Write("language.txt", Saved);
+        Translator.Instance.Refresh();
     }
 
     static void Apply(string code)
@@ -61,8 +63,18 @@ public static class L
     }
 }
 
-/// <summary>XAML: Text="{l:Loc Key}".</summary>
+/// <summary>Binding source for {l:Loc}: raising "Item[]" re-reads every localized text.</summary>
+public sealed class Translator : INotifyPropertyChanged
+{
+    public static readonly Translator Instance = new();
+    public event PropertyChangedEventHandler? PropertyChanged;
+    public string this[string key] => L.T(key);
+    internal void Refresh() => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Item[]"));
+}
+
+/// <summary>XAML: Text="{l:Loc Key}". A binding, so it follows language changes.</summary>
 public sealed class LocExtension(string key) : MarkupExtension
 {
-    public override object ProvideValue(IServiceProvider serviceProvider) => L.T(key);
+    public override object ProvideValue(IServiceProvider serviceProvider) =>
+        new Binding($"[{key}]") { Source = Translator.Instance, Mode = BindingMode.OneWay }.ProvideValue(serviceProvider);
 }

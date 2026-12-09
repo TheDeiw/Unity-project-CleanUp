@@ -1,38 +1,52 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Media.Animation;
 using Microsoft.Win32;
 
 namespace UnityCleanUp;
 
 public partial class MainWindow : Window
 {
-    static readonly string LastFolderFile = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UnityCleanUp", "last-folder.txt");
-
     readonly ObservableCollection<ProjectItem> projects = [];
     readonly List<GlobalCache> caches = GlobalCache.All();
     CancellationTokenSource? operation;
+    TimeSpan? projectsTime, cachesTime;
+    bool sidebarCollapsed;
 
-    public MainWindow(bool analyze = false)
+    public MainWindow()
     {
         InitializeComponent();
-        FlowDirection = L.Direction;
-        FitActionsColumn();
-        LanguageBox.ItemsSource = L.Languages.Select(l => new KeyValuePair<string, string>(l.Key, l.Key == "" ? L.T("Auto") : l.Value)).ToList();
-        LanguageBox.SelectedValue = L.Saved;
-        LanguageBox.SelectionChanged += Language_Changed;
         ProjectGrid.ItemsSource = projects;
         CacheList.ItemsSource = caches;
+        FolderBox.Text = Settings.Read("last-folder.txt");
+        ApplyLanguage();
         Nav.SelectedIndex = 0;
-        try { FolderBox.Text = File.ReadAllText(LastFolderFile).Trim(); }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+    }
+
+    /// <summary>Texts set from code; {l:Loc} texts in XAML update themselves.</summary>
+    void ApplyLanguage()
+    {
+        FlowDirection = L.Direction;
+        LanguageText.Text = L.CurrentName;
+        FitActionsColumn();
+        foreach (var p in projects) p.Refresh();
+        foreach (var c in caches) c.Refresh();
         UpdateSummary();
-        if (analyze) Loaded += (_, _) => Analyze_Click(this, new RoutedEventArgs());
+        if (operation == null) StatusText.Text = IdleStatus();
+    }
+
+    string IdleStatus()
+    {
+        string Took(TimeSpan? t) => t is { } d ? " " + L.T("AnalyzedIn", d.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture)) : "";
+        if (Nav.SelectedIndex == 1)
+            return caches.Any(c => c.Size == null) ? "" : L.T("CachesTotal", ProjectItem.FormatBytes(caches.Sum(c => c.Size ?? 0))) + Took(cachesTime);
+        return projects.Count > 0 ? L.T("Found", projects.Count) + Took(projectsTime) : L.T("StartHint");
     }
 
     // DataGrid does not size this column to long translations by itself, so measure the two buttons.
@@ -47,7 +61,7 @@ public partial class MainWindow : Window
         ActionsColumn.Width = Math.Max(220, Measure("LightClean") + Measure("FullClean") + 76);
     }
 
-    void Menu_Click(object sender, RoutedEventArgs e) => SetSidebar(collapse: Sidebar.Width > 60);
+    void Menu_Click(object sender, RoutedEventArgs e) => SetSidebar(collapse: !sidebarCollapsed);
 
     // Narrow windows need the room for the size columns; the user can still expand the menu.
     void Window_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -59,22 +73,55 @@ public partial class MainWindow : Window
 
     void SetSidebar(bool collapse)
     {
-        Sidebar.Width = collapse ? 56 : 210;
-        NavProjectsText.Visibility = NavCachesText.Visibility = LanguageBox.Visibility = collapse ? Visibility.Collapsed : Visibility.Visible;
+        sidebarCollapsed = collapse;
+        // Off when Windows animations are off; labels fade so the clipped text never shows half a word.
+        var duration = SystemParameters.ClientAreaAnimation ? TimeSpan.FromMilliseconds(220) : TimeSpan.Zero;
+        Sidebar.BeginAnimation(WidthProperty, new DoubleAnimation(collapse ? 56 : 210, duration) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseInOut } });
+        foreach (var label in new[] { NavProjectsText, NavCachesText, LanguageText, ThemeText, HelpText })
+            label.BeginAnimation(OpacityProperty, new DoubleAnimation(collapse ? 0 : 1, duration));
+    }
+
+    void Language_Click(object sender, RoutedEventArgs e) =>
+        ShowMenu(LanguageButton, L.Languages.Select(l => (l.Key, l.Key == "" ? L.T("Auto") : l.Value)), L.Saved, code =>
+        {
+            L.Save(code);
+            ApplyLanguage();
+        });
+
+    void Theme_Click(object sender, RoutedEventArgs e) =>
+        ShowMenu(ThemeButton, Theme.Modes.Select(m => (m, L.T("Theme" + m))), Theme.Saved, Theme.Save);
+
+    static void ShowMenu(Button owner, IEnumerable<(string Key, string Text)> items, string current, Action<string> pick)
+    {
+        var menu = new ContextMenu { PlacementTarget = owner, Placement = System.Windows.Controls.Primitives.PlacementMode.Right };
+        foreach (var (key, text) in items)
+        {
+            var item = new MenuItem { Header = text, IsCheckable = true, IsChecked = key == current };
+            item.Click += (_, _) => pick(key);
+            menu.Items.Add(item);
+        }
+        menu.IsOpen = true;
     }
 
     async void Nav_Changed(object sender, SelectionChangedEventArgs e)
     {
         bool showCaches = Nav.SelectedIndex == 1;
-        CachesPage.Visibility = showCaches ? Visibility.Visible : Visibility.Collapsed;
+        CachesPage.Visibility = CachesHeader.Visibility = showCaches ? Visibility.Visible : Visibility.Collapsed;
         PickerRow.Visibility = ProjectGrid.Visibility = BottomBar.Visibility = showCaches ? Visibility.Collapsed : Visibility.Visible;
-        if (showCaches) await MeasureCaches();
-        else if (IsLoaded) StatusText.Text = projects.Count > 0 ? L.T("Found", projects.Count) : L.T("StartHint");
+        StatusText.Text = IdleStatus();
+        if (showCaches && cachesTime == null) await MeasureCaches();
+    }
+
+    async void Rescan_Click(object sender, RoutedEventArgs e)
+    {
+        if (operation != null) operation.Cancel();
+        else await MeasureCaches();
     }
 
     async Task MeasureCaches()
     {
         var ct = BeginOperation();
+        var clock = Stopwatch.StartNew();
         try
         {
             ProgressBar.IsIndeterminate = true;
@@ -85,7 +132,8 @@ public partial class MainWindow : Window
                 cache.Size = await Task.Run(() => CacheSize(cache.Path, ct), ct);
                 if (cache.IsAssetStore) cache.Packages = await Task.Run(() => GlobalCache.FindPackages(cache.Path), ct);
             }
-            StatusText.Text = L.T("CachesTotal", ProjectItem.FormatBytes(caches.Sum(c => c.Size ?? 0)));
+            cachesTime = clock.Elapsed;
+            StatusText.Text = IdleStatus();
         }
         catch (OperationCanceledException) { StatusText.Text = L.T("AnalysisCancelled"); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { StatusText.Text = L.T("CouldNotRead"); }
@@ -99,7 +147,16 @@ public partial class MainWindow : Window
 
     void OpenFolder_Click(object sender, RoutedEventArgs e)
     {
-        var path = ((FrameworkElement)sender).DataContext switch { ProjectItem p => p.Path, GlobalCache c => c.Path, _ => null };
+        var context = ((FrameworkElement)sender).DataContext;
+        if (context is AssetPackage package)
+        {
+            // Opens the package's folder with the file selected.
+            if (!File.Exists(package.Path)) { StatusText.Text = L.T("FolderNotFound"); return; }
+            try { Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{package.Path}\"")); }
+            catch (Win32Exception ex) { StatusText.Text = ex.Message; }
+            return;
+        }
+        var path = context switch { ProjectItem p => p.Path, GlobalCache c => c.Path, _ => null };
         if (!Directory.Exists(path)) { StatusText.Text = L.T("FolderNotFound"); return; }
         try { Process.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
         catch (Win32Exception ex) { StatusText.Text = ex.Message; }
@@ -163,16 +220,6 @@ public partial class MainWindow : Window
         }
     }
 
-    // Strings are read when the window is built, so a language change rebuilds it.
-    void Language_Changed(object sender, SelectionChangedEventArgs e)
-    {
-        L.Save((string)LanguageBox.SelectedValue);
-        var window = new MainWindow(analyze: projects.Count > 0);
-        Application.Current.MainWindow = window;
-        window.Show();
-        Close();
-    }
-
     void Browse_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new OpenFolderDialog { Title = L.T("BrowseTitle") };
@@ -180,13 +227,13 @@ public partial class MainWindow : Window
         if (dialog.ShowDialog(this) == true) FolderBox.Text = dialog.FolderName;
     }
 
-    void Cancel_Click(object sender, RoutedEventArgs e) => operation?.Cancel();
-
     // Rows are never "selected" (checkboxes do that); the theme's selection color hides the text.
     void ProjectGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) => ProjectGrid.UnselectAll();
 
     async void Analyze_Click(object sender, RoutedEventArgs e)
     {
+        // While anything runs this button is Cancel.
+        if (operation != null) { operation.Cancel(); return; }
         var root = FolderBox.Text.Trim().Trim('"');
         if (!Directory.Exists(root))
         {
@@ -194,14 +241,16 @@ public partial class MainWindow : Window
             return;
         }
         root = Path.GetFullPath(root);
-        SaveLastFolder(root);
+        Settings.Write("last-folder.txt", root);
 
         projects.Clear();
+        projectsTime = null;
         var view = CollectionViewSource.GetDefaultView(projects);
         view.SortDescriptions.Clear();
         UpdateSummary();
 
         var ct = BeginOperation();
+        var clock = Stopwatch.StartNew();
         try
         {
             ProgressBar.IsIndeterminate = true;
@@ -249,7 +298,8 @@ public partial class MainWindow : Window
             }), ct);
 
             view.SortDescriptions.Add(new SortDescription(nameof(ProjectItem.Total), ListSortDirection.Descending));
-            StatusText.Text = L.T("Found", items.Count);
+            projectsTime = clock.Elapsed;
+            StatusText.Text = IdleStatus();
         }
         catch (OperationCanceledException)
         {
@@ -357,8 +407,8 @@ public partial class MainWindow : Window
     CancellationToken BeginOperation()
     {
         operation = new CancellationTokenSource();
-        AnalyzeButton.IsEnabled = BrowseButton.IsEnabled = FolderBox.IsEnabled = LanguageBox.IsEnabled = false;
-        CancelButton.IsEnabled = true;
+        BrowseButton.IsEnabled = FolderBox.IsEnabled = false;
+        ProgressBar.Visibility = Visibility.Visible;
         foreach (var p in projects) p.IsLocked = true;
         foreach (var c in caches) c.IsLocked = true;
         Nav.IsEnabled = false;
@@ -370,8 +420,8 @@ public partial class MainWindow : Window
     {
         operation?.Dispose();
         operation = null;
-        AnalyzeButton.IsEnabled = BrowseButton.IsEnabled = FolderBox.IsEnabled = LanguageBox.IsEnabled = true;
-        CancelButton.IsEnabled = false;
+        BrowseButton.IsEnabled = FolderBox.IsEnabled = true;
+        ProgressBar.Visibility = Visibility.Hidden;
         ProgressBar.IsIndeterminate = false;
         ProgressBar.Value = 0;
         foreach (var p in projects) p.IsLocked = false;
@@ -385,6 +435,8 @@ public partial class MainWindow : Window
         var selected = SelectedProjects();
         long selectedLight = selected.Sum(p => p.BuildCache), selectedFull = selected.Sum(p => p.FullClean);
         bool idle = operation == null;
+        AnalyzeButton.Content = L.T(idle ? "Analyze" : "Cancel");
+        RescanButton.Content = L.T(idle ? "Rescan" : "Cancel");
         SelectAllBox.IsEnabled = idle && projects.Count > 0;
         LightSelectedButton.IsEnabled = idle && selectedLight > 0;
         FullSelectedButton.IsEnabled = idle && selectedFull > 0;
@@ -396,14 +448,4 @@ public partial class MainWindow : Window
 
     void Help_Click(object sender, RoutedEventArgs e) =>
         ConfirmDialog.Show(this, L.T("HelpTitle"), L.T("HelpText"), L.T("GotIt"), cancelText: null);
-
-    static void SaveLastFolder(string folder)
-    {
-        try
-        {
-            Directory.CreateDirectory(Path.GetDirectoryName(LastFolderFile)!);
-            File.WriteAllText(LastFolderFile, folder);
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
-    }
 }

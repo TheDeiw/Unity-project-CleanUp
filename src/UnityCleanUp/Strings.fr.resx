@@ -89,4 +89,10 @@ Astuces
   <data name="GiName" xml:space="preserve"><value>Cache d’éclairage (GI)</value></data>
   <data name="GiDesc" xml:space="preserve"><value>Données d’illumination globale. Unity les régénère ; le prochain bake sera plus long.</value></data>
   <data name="PackageList" xml:space="preserve"><value>Paquets individuels ({0})</value></data>
+  <data name="Theme" xml:space="preserve"><value>Thème</value></data>
+  <data name="ThemeSystem" xml:space="preserve"><value>Comme Windows</value></data>
+  <data name="ThemeLight" xml:space="preserve"><value>Clair</value></data>
+  <data name="ThemeDark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="Rescan" xml:space="preserve"><value>Réanalyser</value></data>
+  <data name="AnalyzedIn" xml:space="preserve"><value>Analysé en {0} s.</value></data>
 </root>
