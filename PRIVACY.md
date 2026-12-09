@@ -12,7 +12,7 @@ None. The app does not collect, store, send or share any personal data. It has n
 
 - **Reads** the folder you choose to find Unity projects and measure their size.
 - **Deletes** cache folders (`Library\Bee`, or `Library`, `Temp`, `obj` and `Logs`) only in the projects you pick, and only after you confirm. On the Global caches page it can also delete Unity's shared Asset Store, package and lighting caches in your user profile, after you confirm.
-- **Remembers** the last folder you analyzed and your chosen language in small text files in your local app data folder, so it is filled in next time. These files never leave your computer. Uninstalling the Microsoft Store version removes them; for the standalone .exe, delete the UnityCleanUp folder in %LOCALAPPDATA%.
+- **Remembers** the last folder you analyzed and your chosen language and theme in small text files in your local app data folder, so it is filled in next time. These files never leave your computer. Uninstalling the Microsoft Store version removes them; for the standalone .exe, delete the UnityCleanUp folder in %LOCALAPPDATA%.
 
 ## Website
 

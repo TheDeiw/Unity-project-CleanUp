@@ -28,9 +28,9 @@
 
 ![Global caches page with individual Asset Store packages](docs/screenshot-caches.png)
 
-| Every delete asks first | Built-in guide (**?**) |
+| Every delete asks first | Light theme |
 | --- | --- |
-| ![Confirmation before a full clean of two projects](docs/screenshot-confirm.png) | ![The How it works guide](docs/screenshot-help.png) |
+| ![Confirmation before a full clean of two projects](docs/screenshot-confirm.png) | ![The projects list in the light theme](docs/screenshot-light.png) |
 
 ## Why
 
@@ -38,9 +38,9 @@ Every Unity project keeps a `Library` folder that Unity can rebuild from your `A
 
 ## Features
 
-- **Finds projects in subfolders.** Pick a folder and press **Analyze**. Projects nested in group folders are found too. The search never goes inside a project or follows symlinks, so it takes a few seconds.
+- **Finds projects in subfolders.** Pick a folder and press **Analyze**. Projects nested in group folders are found too. The search never goes inside a project or follows symlinks, so it takes a few seconds, and the status line shows how long it took. The last folder is remembered.
 - **Shows where the space goes.** For each project: total size, a bar showing how much of it is cache, and the build cache and total cache sizes. Click a column header to sort.
-- **Two clean levels per project.** Hover a button to see what it deletes, or press **?** for a short guide:
+- **Two clean levels per project.** Hover a button to see what it deletes, or open **How it works** in the side menu for a short guide:
 
   | Action | Deletes | Effect |
   | --- | --- | --- |
@@ -48,14 +48,14 @@ Every Unity project keeps a `Library` folder that Unity can rebuild from your `A
   | **Full clean** | All cache: `Library`, `Temp`, `obj`, `Logs` | Everything Unity can regenerate. Frees the most; Unity reimports the project on next open, which can take from minutes to an hour. |
 
 - **Clean several projects at once.** Tick the checkboxes (or the header checkbox for all) and use **Light clean selected** / **Full clean selected**.
-- **Global caches.** A second page shows Unity's shared Asset Store downloads, package cache and lighting (GI) cache, and cleans each one. Asset Store packages are listed one by one and can be deleted individually. Projects and caches can be opened in File Explorer.
-- **Never freezes.** Scanning, measuring and deleting run in the background with a progress bar and a **Cancel** button.
+- **Global caches.** A second page shows Unity's shared Asset Store downloads, package cache and lighting (GI) cache, and cleans each one. Asset Store packages are listed one by one and can be deleted individually or shown in File Explorer. Caches are measured once; press **Rescan** to measure them again. Projects and caches can be opened in File Explorer.
+- **Never freezes.** Scanning, measuring and deleting run in the background with a progress bar. While something runs, **Analyze** (or **Rescan**) turns into **Cancel**.
 - **Safe by default.**
   - Projects open in the Unity Editor are detected and skipped.
   - Every delete asks for confirmation.
   - In projects only the folders listed above are deleted; on the Global caches page only Unity's three shared caches (or a single Asset Store package). `Assets`, `Packages`, `ProjectSettings` and `UserSettings` are never touched.
-- **11 languages**: English, Ukrainian, Chinese (Simplified), Hindi, Spanish, French, Arabic, Portuguese, Japanese, German and Korean. Follows the Windows language and can be switched in the side menu.
-- **Dark Windows 11 look** using the built-in WPF Fluent theme.
+- **11 languages**: English, Ukrainian, Chinese (Simplified), Hindi, Spanish, French, Arabic, Portuguese, Japanese, German and Korean. Follows the Windows language and can be switched in the side menu without restarting; Arabic uses a right-to-left layout.
+- **Light and dark themes**, or follow Windows. Windows 11 look using the built-in WPF Fluent theme, with a collapsible side menu and smooth scrolling.
 
 ## Download
 
@@ -115,12 +115,14 @@ src/UnityCleanUp/
   Cleaner.cs          deletes cache folders file by file with progress
   ProjectItem.cs      one row of the list
   GlobalCache.cs      shared Unity caches and Asset Store packages
-  L.cs, Strings*.resx localization
+  L.cs, Strings*.resx localization (switches live)
+  Settings.cs         saved language, theme and last folder; theme switching
+  SmoothScroll.cs     animated mouse-wheel scrolling
   MainWindow.xaml(.cs) the UI
-  ConfirmDialog.cs    dark-themed confirmation dialog
+  ConfirmDialog.cs    themed confirmation dialog
 tests/UnityCleanUp.Tests/  xUnit tests on throwaway fake projects
 assets/               icon source (SVG) and the app .ico
-packaging/            MSIX manifest template and Store images
+packaging/            MSIX manifest template, Store images and listing texts
 scripts/              icon renderer, MSIX packer
 ```
 

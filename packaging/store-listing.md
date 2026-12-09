@@ -1,6 +1,6 @@
 # Microsoft Store listing (version 1.1.0)
 
-Paste each block into Partner Center → your app → Store listings → the matching language. Screenshots are in `packaging/store/` (the same four images for every language, captions differ).
+Paste each block into Partner Center → your app → Store listings → the matching language. Screenshots for each language are in `packaging/store/<language code>/` (for example `packaging/store/uk/`), four per language, in the order of the captions below. The live Store version is 1.0.0, so the release notes below list everything new since then.
 
 ## Same for every language
 
@@ -22,7 +22,7 @@ TheDeiw
 © 2026 TheDeiw. Unity is a trademark of Unity Technologies; this app is not affiliated with Unity Technologies.
 ```
 
-**Super hero art (16:9, 1920×1080):** `packaging/store/superhero-1920x1080.png`
+**Super hero art (16:9, 1920×1080):** `packaging/store/superhero-1920x1080.png` (dark and light theme side by side, no text)
 
 ## Properties and submission options
 
@@ -74,6 +74,7 @@ Choose a folder and press Analyze. The app finds every Unity project inside it, 
 • Opens any project or cache folder in File Explorer
 • Asks for confirmation before every delete
 • Never touches Assets, Packages or ProjectSettings; skips projects open in Unity
+• Light and dark themes, or follow Windows
 • Available in 11 languages, follows your Windows language
 
 No accounts, no ads, no tracking, no network connections. Free and open source (MIT license).
@@ -84,7 +85,7 @@ Unity Project CleanUp is an independent tool and is not affiliated with or endor
 **What's new in this version**
 
 ```text
-New: Global caches page with individual Asset Store packages, Open folder buttons, collapsible side menu, 11 languages. Safety fix: linked (junction) folders are no longer followed when deleting.
+New: Global caches page with individual Asset Store packages, light theme, 11 languages that switch without restarting, Open folder buttons and smooth scrolling. Safety fix: linked (junction) folders are no longer followed when deleting.
 ```
 
 **Product features** (one per field)
@@ -98,6 +99,7 @@ Delete downloaded Asset Store packages one by one
 Opens any project or cache folder in File Explorer
 Asks for confirmation before every delete
 Never touches Assets, Packages or ProjectSettings; skips projects open in Unity
+Light and dark themes, or follow Windows
 Available in 11 languages, follows your Windows language
 ```
 
@@ -116,10 +118,10 @@ cache cleaner
 **Screenshot captions**
 
 ```text
-01-projects.png: See how much of each Unity project is cache.
-02-confirm.png: Every delete asks for confirmation first.
-03-global-caches.png: Clean Unity global caches and single Asset Store packages.
-04-help.png: A built-in guide explains what each clean does.
+en-us/01-projects.png: See how much of each Unity project is cache.
+en-us/02-confirm.png: Every delete asks for confirmation first.
+en-us/03-global-caches.png: Clean Unity global caches and single Asset Store packages.
+en-us/04-light-theme.png: Light or dark theme, in 11 languages.
 ```
 
 
@@ -151,6 +153,7 @@ Unity непомітно забирає місце на диску. Кожен �
 • Відкриває папку проєкту чи кешу у Провіднику
 • Просить підтвердження перед кожним видаленням
 • Не чіпає Assets, Packages і ProjectSettings; пропускає відкриті в Unity проєкти
+• Світла й темна теми або як у Windows
 • 11 мов, мова визначається за налаштуваннями Windows
 
 Без облікових записів, реклами, стеження та мережевих з’єднань. Безкоштовно, з відкритим кодом (ліцензія MIT).
@@ -161,7 +164,7 @@ Unity Project CleanUp — незалежний інструмент, не пов
 **What's new in this version**
 
 ```text
-Нове: сторінка глобальних кешів з окремими пакетами Asset Store, кнопки «Відкрити папку», висувне меню, 11 мов. Виправлення безпеки: під час видалення програма більше не переходить за посиланнями (junction).
+Нове: сторінка глобальних кешів з окремими пакетами Asset Store, світла тема, 11 мов, які перемикаються без перезапуску, кнопки «Відкрити папку» та плавна прокрутка. Виправлення безпеки: під час видалення програма більше не переходить за посиланнями (junction).
 ```
 
 **Product features** (one per field)
@@ -175,6 +178,7 @@ Unity Project CleanUp — незалежний інструмент, не пов
 Відкриває папку проєкту чи кешу у Провіднику
 Просить підтвердження перед кожним видаленням
 Не чіпає Assets, Packages і ProjectSettings; пропускає відкриті в Unity проєкти
+Світла й темна теми або як у Windows
 11 мов, мова визначається за налаштуваннями Windows
 ```
 
@@ -193,10 +197,10 @@ asset store
 **Screenshot captions**
 
 ```text
-01-projects.png: Побачте, скільки в кожному Unity-проєкті кешу.
-02-confirm.png: Перед кожним видаленням — підтвердження.
-03-global-caches.png: Очищайте глобальні кеші Unity та окремі пакети Asset Store.
-04-help.png: Вбудована довідка пояснює кожен тип очищення.
+uk/01-projects.png: Побачте, скільки в кожному Unity-проєкті кешу.
+uk/02-confirm.png: Перед кожним видаленням — підтвердження.
+uk/03-global-caches.png: Очищайте глобальні кеші Unity та окремі пакети Asset Store.
+uk/04-light-theme.png: Світла чи темна тема, 11 мов.
 ```
 
 
@@ -228,6 +232,7 @@ Unity 会悄悄占用磁盘。每个项目都保存着可重新生成的缓存�
 • 在文件资源管理器中打开项目或缓存文件夹
 • 每次删除前都要求确认
 • 绝不改动 Assets、Packages、ProjectSettings；跳过在 Unity 中打开的项目
+• 浅色和深色主题，或跟随 Windows
 • 支持 11 种语言，自动跟随 Windows 语言
 
 无账户、无广告、无跟踪、不联网。免费开源（MIT 许可证）。
@@ -238,7 +243,7 @@ Unity Project CleanUp 是独立工具，与 Unity Technologies 无关联，也�
 **What's new in this version**
 
 ```text
-新增：全局缓存页面和单个 Asset Store 资源包管理、“打开文件夹”按钮、可折叠侧边菜单、11 种语言。安全修复：删除时不再跟随链接 (junction) 文件夹。
+新功能：全局缓存页面（可单独删除 Asset Store 包）、浅色主题、11 种语言且切换无需重启、“打开文件夹”按钮和平滑滚动。安全修复：删除时不再跟随链接（联接）文件夹。
 ```
 
 **Product features** (one per field)
@@ -252,6 +257,7 @@ Unity Project CleanUp 是独立工具，与 Unity Technologies 无关联，也�
 在文件资源管理器中打开项目或缓存文件夹
 每次删除前都要求确认
 绝不改动 Assets、Packages、ProjectSettings；跳过在 Unity 中打开的项目
+浅色和深色主题，或跟随 Windows
 支持 11 种语言，自动跟随 Windows 语言
 ```
 
@@ -270,10 +276,10 @@ asset store
 **Screenshot captions**
 
 ```text
-01-projects.png: 查看每个 Unity 项目中缓存占多少。
-02-confirm.png: 每次删除前都会先确认。
-03-global-caches.png: 清理 Unity 全局缓存和单个 Asset Store 资源包。
-04-help.png: 内置帮助说明每种清理的作用。
+zh-Hans/01-projects.png: 查看每个 Unity 项目中缓存占多少。
+zh-Hans/02-confirm.png: 每次删除前都会先确认。
+zh-Hans/03-global-caches.png: 清理 Unity 全局缓存和单个 Asset Store 资源包。
+zh-Hans/04-light-theme.png: 浅色或深色主题，支持 11 种语言。
 ```
 
 
@@ -305,6 +311,7 @@ Unity चुपचाप डिस्क भरता है। हर प्र
 • प्रोजेक्ट या कैश फ़ोल्डर File Explorer में खोलें
 • हर हटाने से पहले पुष्टि माँगता है
 • Assets, Packages, ProjectSettings को कभी नहीं छूता; Unity में खुले प्रोजेक्ट छोड़ता है
+• हल्की और गहरी थीम, या Windows के अनुसार
 • 11 भाषाएँ, Windows की भाषा अपने-आप
 
 कोई खाता, विज्ञापन, ट्रैकिंग या नेटवर्क कनेक्शन नहीं। मुफ़्त और ओपन सोर्स (MIT लाइसेंस)।
@@ -315,7 +322,7 @@ Unity Project CleanUp एक स्वतंत्र टूल है; यह U
 **What's new in this version**
 
 ```text
-नया: ग्लोबल कैश पेज और अलग-अलग Asset Store पैकेज, “फ़ोल्डर खोलें” बटन, साइड मेनू, 11 भाषाएँ। सुरक्षा सुधार: हटाते समय लिंक (junction) फ़ोल्डर अब फ़ॉलो नहीं होते।
+नया: अलग-अलग Asset Store पैकेज के साथ ग्लोबल कैश पेज, हल्की थीम, 11 भाषाएँ जो बिना रीस्टार्ट के बदलती हैं, "फ़ोल्डर खोलें" बटन और स्मूद स्क्रॉलिंग। सुरक्षा सुधार: हटाते समय लिंक किए गए (junction) फ़ोल्डर अब फ़ॉलो नहीं किए जाते।
 ```
 
 **Product features** (one per field)
@@ -329,6 +336,7 @@ Unity Project CleanUp एक स्वतंत्र टूल है; यह U
 प्रोजेक्ट या कैश फ़ोल्डर File Explorer में खोलें
 हर हटाने से पहले पुष्टि माँगता है
 Assets, Packages, ProjectSettings को कभी नहीं छूता; Unity में खुले प्रोजेक्ट छोड़ता है
+हल्की और गहरी थीम, या Windows के अनुसार
 11 भाषाएँ, Windows की भाषा अपने-आप
 ```
 
@@ -347,10 +355,10 @@ cache cleaner
 **Screenshot captions**
 
 ```text
-01-projects.png: देखें कि हर Unity प्रोजेक्ट में कितना कैश है।
-02-confirm.png: हर हटाने से पहले पुष्टि।
-03-global-caches.png: Unity के ग्लोबल कैश और अलग Asset Store पैकेज साफ़ करें।
-04-help.png: अंदर की गाइड हर सफ़ाई समझाती है।
+hi/01-projects.png: देखें कि हर Unity प्रोजेक्ट में कितना कैश है।
+hi/02-confirm.png: हर हटाने से पहले पुष्टि।
+hi/03-global-caches.png: Unity के ग्लोबल कैश और अलग Asset Store पैकेज साफ़ करें।
+hi/04-light-theme.png: हल्की या गहरी थीम, 11 भाषाओं में।
 ```
 
 
@@ -382,6 +390,7 @@ Elige una carpeta y pulsa Analizar. La app encuentra todos los proyectos de Unit
 • Abre la carpeta del proyecto o caché en el Explorador
 • Pide confirmación antes de borrar
 • Nunca toca Assets, Packages ni ProjectSettings; omite proyectos abiertos en Unity
+• Tema claro y oscuro, o según Windows
 • 11 idiomas, según el idioma de Windows
 
 Sin cuentas, anuncios, rastreo ni conexiones de red. Gratis y de código abierto (licencia MIT).
@@ -392,7 +401,7 @@ Unity Project CleanUp es una herramienta independiente, no afiliada ni respaldad
 **What's new in this version**
 
 ```text
-Novedades: página de cachés globales con paquetes de Asset Store individuales, botones Abrir carpeta, menú lateral, 11 idiomas. Corrección de seguridad: al borrar ya no se siguen carpetas enlazadas (junction).
+Novedades: página de cachés globales con paquetes individuales de Asset Store, tema claro, 11 idiomas que cambian sin reiniciar, botones «Abrir carpeta» y desplazamiento suave. Corrección de seguridad: al eliminar ya no se siguen las carpetas vinculadas (junction).
 ```
 
 **Product features** (one per field)
@@ -406,6 +415,7 @@ Borra paquetes de Asset Store descargados uno a uno
 Abre la carpeta del proyecto o caché en el Explorador
 Pide confirmación antes de borrar
 Nunca toca Assets, Packages ni ProjectSettings; omite proyectos abiertos en Unity
+Tema claro y oscuro, o según Windows
 11 idiomas, según el idioma de Windows
 ```
 
@@ -424,10 +434,10 @@ limpiador de caché
 **Screenshot captions**
 
 ```text
-01-projects.png: Mira cuánto de cada proyecto de Unity es caché.
-02-confirm.png: Cada borrado pide confirmación.
-03-global-caches.png: Limpia cachés globales y paquetes sueltos de Asset Store.
-04-help.png: Una guía integrada explica cada limpieza.
+es/01-projects.png: Mira cuánto de cada proyecto de Unity es caché.
+es/02-confirm.png: Cada borrado pide confirmación.
+es/03-global-caches.png: Limpia cachés globales y paquetes sueltos de Asset Store.
+es/04-light-theme.png: Tema claro u oscuro, en 11 idiomas.
 ```
 
 
@@ -459,6 +469,7 @@ Choisissez un dossier et cliquez sur Analyser. L’application trouve tous les p
 • Ouvre le dossier d’un projet ou cache dans l’Explorateur
 • Demande confirmation avant chaque suppression
 • Ne touche jamais Assets, Packages, ProjectSettings ; ignore les projets ouverts dans Unity
+• Thème clair et sombre, ou comme Windows
 • 11 langues, selon la langue de Windows
 
 Sans compte, publicité, pistage ni connexion réseau. Gratuit et open source (licence MIT).
@@ -469,7 +480,7 @@ Unity Project CleanUp est un outil indépendant, non affilié ni approuvé par U
 **What's new in this version**
 
 ```text
-Nouveautés : page des caches globaux avec les paquets Asset Store, boutons Ouvrir le dossier, menu latéral, 11 langues. Correctif de sécurité : les dossiers liés (junction) ne sont plus suivis lors de la suppression.
+Nouveautés : page des caches globaux avec les paquets Asset Store un par un, thème clair, 11 langues qui changent sans redémarrer, boutons « Ouvrir le dossier » et défilement fluide. Correctif de sécurité : la suppression ne suit plus les dossiers liés (jonctions).
 ```
 
 **Product features** (one per field)
@@ -483,6 +494,7 @@ Supprime les paquets Asset Store téléchargés un par un
 Ouvre le dossier d’un projet ou cache dans l’Explorateur
 Demande confirmation avant chaque suppression
 Ne touche jamais Assets, Packages, ProjectSettings ; ignore les projets ouverts dans Unity
+Thème clair et sombre, ou comme Windows
 11 langues, selon la langue de Windows
 ```
 
@@ -501,10 +513,10 @@ nettoyeur de cache
 **Screenshot captions**
 
 ```text
-01-projects.png: Voyez la part de cache de chaque projet Unity.
-02-confirm.png: Chaque suppression demande confirmation.
-03-global-caches.png: Nettoyez les caches globaux et des paquets Asset Store.
-04-help.png: Un guide intégré explique chaque nettoyage.
+fr/01-projects.png: Voyez la part de cache de chaque projet Unity.
+fr/02-confirm.png: Chaque suppression demande confirmation.
+fr/03-global-caches.png: Nettoyez les caches globaux et des paquets Asset Store.
+fr/04-light-theme.png: Thème clair ou sombre, en 11 langues.
 ```
 
 
@@ -536,6 +548,7 @@ nettoyeur de cache
 • يفتح مجلد المشروع أو الذاكرة في مستكشف الملفات
 • يطلب التأكيد قبل كل حذف
 • لا يمس Assets أو Packages أو ProjectSettings ويتخطى المشاريع المفتوحة
+• سمة فاتحة وداكنة، أو حسب Windows
 • 11 لغة، تتبع لغة Windows
 
 بلا حسابات أو إعلانات أو تتبع أو اتصالات شبكية. مجاني ومفتوح المصدر (رخصة MIT).
@@ -546,7 +559,7 @@ Unity Project CleanUp أداة مستقلة غير تابعة لشركة Unity T
 **What's new in this version**
 
 ```text
-الجديد: صفحة الذاكرة العامة مع حزم Asset Store المنفردة، وأزرار فتح المجلد، وقائمة جانبية، و11 لغة. إصلاح أمان: لم يعد الحذف يتبع المجلدات المرتبطة (junction).
+الجديد: صفحة ذاكرات التخزين المؤقت العامة مع حزم Asset Store كل على حدة، وسمة فاتحة، و11 لغة تتبدل دون إعادة التشغيل، وأزرار «فتح المجلد»، وتمرير سلس. إصلاح أمني: لم يعد الحذف يتبع المجلدات المرتبطة (junction).
 ```
 
 **Product features** (one per field)
@@ -560,6 +573,7 @@ Unity Project CleanUp أداة مستقلة غير تابعة لشركة Unity T
 يفتح مجلد المشروع أو الذاكرة في مستكشف الملفات
 يطلب التأكيد قبل كل حذف
 لا يمس Assets أو Packages أو ProjectSettings ويتخطى المشاريع المفتوحة
+سمة فاتحة وداكنة، أو حسب Windows
 11 لغة، تتبع لغة Windows
 ```
 
@@ -578,10 +592,10 @@ unity cache
 **Screenshot captions**
 
 ```text
-01-projects.png: اعرف نسبة الذاكرة المؤقتة في كل مشروع.
-02-confirm.png: كل حذف يطلب التأكيد أولًا.
-03-global-caches.png: نظّف الذاكرة العامة وحزم Asset Store المنفردة.
-04-help.png: دليل مدمج يشرح كل نوع تنظيف.
+ar/01-projects.png: اعرف نسبة الذاكرة المؤقتة في كل مشروع.
+ar/02-confirm.png: كل حذف يطلب التأكيد أولًا.
+ar/03-global-caches.png: نظّف الذاكرة العامة وحزم Asset Store المنفردة.
+ar/04-light-theme.png: سمة فاتحة أو داكنة، بـ11 لغة.
 ```
 
 
@@ -613,6 +627,7 @@ Escolha uma pasta e clique em Analisar. O app encontra todos os projetos Unity, 
 • Abre a pasta do projeto ou cache no Explorador
 • Pede confirmação antes de apagar
 • Nunca altera Assets, Packages ou ProjectSettings; ignora projetos abertos no Unity
+• Tema claro e escuro, ou igual ao Windows
 • 11 idiomas, conforme o idioma do Windows
 
 Sem contas, anúncios, rastreamento ou conexões de rede. Gratuito e de código aberto (licença MIT).
@@ -623,7 +638,7 @@ Unity Project CleanUp é uma ferramenta independente, sem afiliação ou endosso
 **What's new in this version**
 
 ```text
-Novidades: página de caches globais com pacotes individuais da Asset Store, botões Abrir pasta, menu lateral, 11 idiomas. Correção de segurança: pastas vinculadas (junction) não são mais seguidas ao apagar.
+Novidades: página de caches globais com pacotes individuais da Asset Store, tema claro, 11 idiomas que mudam sem reiniciar, botões "Abrir pasta" e rolagem suave. Correção de segurança: a exclusão não segue mais pastas vinculadas (junction).
 ```
 
 **Product features** (one per field)
@@ -637,6 +652,7 @@ Apaga pacotes baixados da Asset Store um a um
 Abre a pasta do projeto ou cache no Explorador
 Pede confirmação antes de apagar
 Nunca altera Assets, Packages ou ProjectSettings; ignora projetos abertos no Unity
+Tema claro e escuro, ou igual ao Windows
 11 idiomas, conforme o idioma do Windows
 ```
 
@@ -655,10 +671,10 @@ limpar cache
 **Screenshot captions**
 
 ```text
-01-projects.png: Veja quanto de cada projeto Unity é cache.
-02-confirm.png: Cada exclusão pede confirmação.
-03-global-caches.png: Limpe caches globais e pacotes avulsos da Asset Store.
-04-help.png: Um guia integrado explica cada limpeza.
+pt-br/01-projects.png: Veja quanto de cada projeto Unity é cache.
+pt-br/02-confirm.png: Cada exclusão pede confirmação.
+pt-br/03-global-caches.png: Limpe caches globais e pacotes avulsos da Asset Store.
+pt-br/04-light-theme.png: Tema claro ou escuro, em 11 idiomas.
 ```
 
 
@@ -690,6 +706,7 @@ Unity は知らないうちにディスクを使います。各プロジェク�
 • プロジェクトやキャッシュのフォルダーをエクスプローラーで開く
 • 削除の前に必ず確認
 • Assets、Packages、ProjectSettings は変更せず、使用中のプロジェクトはスキップ
+• ライト/ダークテーマ、または Windows の設定に従う
 • 11 言語対応、Windows の言語に自動追従
 
 アカウント、広告、追跡、通信はありません。無料のオープンソース（MIT ライセンス）。
@@ -700,7 +717,7 @@ Unity Project CleanUp は独立したツールであり、Unity Technologies と
 **What's new in this version**
 
 ```text
-新機能：グローバルキャッシュ画面と Asset Store パッケージの個別削除、「フォルダーを開く」ボタン、サイドメニュー、11 言語。安全性の修正：削除時にリンク (junction) フォルダーをたどらなくなりました。
+新機能: Asset Store パッケージを個別に削除できるグローバルキャッシュページ、ライトテーマ、再起動なしで切り替えられる 11 言語、「フォルダーを開く」ボタン、スムーズスクロール。安全性の修正: 削除時にリンクされた (ジャンクション) フォルダーをたどらなくなりました。
 ```
 
 **Product features** (one per field)
@@ -714,6 +731,7 @@ Unity Project CleanUp は独立したツールであり、Unity Technologies と
 プロジェクトやキャッシュのフォルダーをエクスプローラーで開く
 削除の前に必ず確認
 Assets、Packages、ProjectSettings は変更せず、使用中のプロジェクトはスキップ
+ライト/ダークテーマ、または Windows の設定に従う
 11 言語対応、Windows の言語に自動追従
 ```
 
@@ -732,10 +750,10 @@ asset store
 **Screenshot captions**
 
 ```text
-01-projects.png: 各 Unity プロジェクトのキャッシュ量がわかります。
-02-confirm.png: 削除の前に必ず確認します。
-03-global-caches.png: グローバルキャッシュと Asset Store パッケージを整理。
-04-help.png: 内蔵ガイドで各クリーンを解説。
+ja/01-projects.png: 各 Unity プロジェクトのキャッシュ量がわかります。
+ja/02-confirm.png: 削除の前に必ず確認します。
+ja/03-global-caches.png: グローバルキャッシュと Asset Store パッケージを整理。
+ja/04-light-theme.png: ライトまたはダークテーマ、11 言語に対応。
 ```
 
 
@@ -767,6 +785,7 @@ Ordner wählen und auf Analysieren klicken. Die App findet alle Unity-Projekte, 
 • Öffnet Projekt- oder Cache-Ordner im Explorer
 • Fragt vor jedem Löschen nach
 • Rührt Assets, Packages, ProjectSettings nie an; überspringt in Unity geöffnete Projekte
+• Helles und dunkles Design oder wie Windows
 • 11 Sprachen, passend zur Windows-Sprache
 
 Keine Konten, Werbung, Tracking oder Netzwerkverbindungen. Kostenlos und Open Source (MIT-Lizenz).
@@ -777,7 +796,7 @@ Unity Project CleanUp ist ein unabhängiges Tool und weder mit Unity Technologie
 **What's new in this version**
 
 ```text
-Neu: Seite für globale Caches mit einzelnen Asset-Store-Paketen, Ordner-öffnen-Schaltflächen, Seitenmenü, 11 Sprachen. Sicherheitsfix: Verknüpften Ordnern (Junctions) wird beim Löschen nicht mehr gefolgt.
+Neu: Seite für globale Caches mit einzelnen Asset-Store-Paketen, helles Design, 11 Sprachen, die ohne Neustart wechseln, Schaltflächen „Ordner öffnen“ und sanftes Scrollen. Sicherheitskorrektur: Beim Löschen werden verknüpfte Ordner (Junctions) nicht mehr verfolgt.
 ```
 
 **Product features** (one per field)
@@ -791,6 +810,7 @@ Heruntergeladene Asset-Store-Pakete einzeln löschen
 Öffnet Projekt- oder Cache-Ordner im Explorer
 Fragt vor jedem Löschen nach
 Rührt Assets, Packages, ProjectSettings nie an; überspringt in Unity geöffnete Projekte
+Helles und dunkles Design oder wie Windows
 11 Sprachen, passend zur Windows-Sprache
 ```
 
@@ -809,10 +829,10 @@ cache cleaner
 **Screenshot captions**
 
 ```text
-01-projects.png: Sieh, wie viel jedes Unity-Projekts Cache ist.
-02-confirm.png: Jedes Löschen wird vorher bestätigt.
-03-global-caches.png: Globale Caches und einzelne Asset-Store-Pakete bereinigen.
-04-help.png: Eine Hilfe erklärt jede Bereinigung.
+de/01-projects.png: Sieh, wie viel jedes Unity-Projekts Cache ist.
+de/02-confirm.png: Jedes Löschen wird vorher bestätigt.
+de/03-global-caches.png: Globale Caches und einzelne Asset-Store-Pakete bereinigen.
+de/04-light-theme.png: Helles oder dunkles Design, in 11 Sprachen.
 ```
 
 
@@ -844,6 +864,7 @@ Unity는 조용히 디스크를 채웁니다. 프로젝트마다 다시 만들 �
 • 프로젝트나 캐시 폴더를 파일 탐색기에서 열기
 • 삭제 전에 항상 확인
 • Assets, Packages, ProjectSettings는 건드리지 않고 열린 프로젝트는 건너뜀
+• 밝은/어두운 테마 또는 Windows 설정 따르기
 • 11개 언어, Windows 언어 자동 적용
 
 계정, 광고, 추적, 네트워크 연결이 없습니다. 무료 오픈 소스(MIT 라이선스).
@@ -854,7 +875,7 @@ Unity Project CleanUp은 독립 도구이며 Unity Technologies와 제휴하거�
 **What's new in this version**
 
 ```text
-새 기능: 전역 캐시 페이지와 개별 Asset Store 패키지 삭제, 폴더 열기 버튼, 사이드 메뉴, 11개 언어. 안전 수정: 삭제 시 링크(junction) 폴더를 더 이상 따라가지 않습니다.
+새 기능: Asset Store 패키지를 하나씩 삭제할 수 있는 전역 캐시 페이지, 밝은 테마, 다시 시작하지 않고 바꾸는 11개 언어, "폴더 열기" 버튼, 부드러운 스크롤. 보안 수정: 삭제할 때 연결된(정션) 폴더를 더 이상 따라가지 않습니다.
 ```
 
 **Product features** (one per field)
@@ -868,6 +889,7 @@ Unity Project CleanUp은 독립 도구이며 Unity Technologies와 제휴하거�
 프로젝트나 캐시 폴더를 파일 탐색기에서 열기
 삭제 전에 항상 확인
 Assets, Packages, ProjectSettings는 건드리지 않고 열린 프로젝트는 건너뜀
+밝은/어두운 테마 또는 Windows 설정 따르기
 11개 언어, Windows 언어 자동 적용
 ```
 
@@ -886,8 +908,8 @@ asset store
 **Screenshot captions**
 
 ```text
-01-projects.png: Unity 프로젝트마다 캐시가 얼마인지 확인하세요.
-02-confirm.png: 모든 삭제는 먼저 확인합니다.
-03-global-caches.png: 전역 캐시와 개별 Asset Store 패키지를 정리하세요.
-04-help.png: 내장 안내가 각 정리 방식을 설명합니다.
+ko/01-projects.png: Unity 프로젝트마다 캐시가 얼마인지 확인하세요.
+ko/02-confirm.png: 모든 삭제는 먼저 확인합니다.
+ko/03-global-caches.png: 전역 캐시와 개별 Asset Store 패키지를 정리하세요.
+ko/04-light-theme.png: 밝은 테마나 어두운 테마, 11개 언어 지원.
 ```
